@@ -138,12 +138,10 @@ test('footage is credited and starts from the script, never from a bare autoplay
   }
 });
 
-test('the companies carry the endorsement in its exact words, and link to their own sites', () => {
+test('Clove\'s own site never repeats the endorsement, and the companies link to their own sites', () => {
   const page = pages.find((p) => p.file === 'companies/index.html');
-  const words = text(page.html);
-  const list = text(page.html.match(/<section class="list"[\s\S]*?<\/section>/)?.[0] ?? '');
-  assert.equal(list.match(/a Clove company/g)?.length, 3, 'each company in the list says "a Clove company"');
-  for (const { file, html } of pages) assert.doesNotMatch(text(html), /A CLOVE COMPANY|A Clove Company|Clove Robotics company/, `${file}: the endorsement in other words`);
+  // "a Clove company" belongs on the companies' own sites; on Clove's it says nothing new.
+  for (const { file, html } of pages) assert.doesNotMatch(text(html), /Clove company|Clove Robotics company/i, `${file}: carries the endorsement`);
   for (const url of ['https://totalkinematics.tech', 'https://wiresharks.tech', 'https://buildbanu.vercel.app']) {
     assert.ok(page.html.includes(`href="${url}"`), `companies: no link to ${url}`);
     assert.ok(pages.find((p) => p.file === 'index.html').html.includes(`href="${url}"`), `home: no link to ${url}`);
@@ -156,7 +154,5 @@ test('Total Kinematics facts match its own site, with their honesty kept', () =>
   const words = text(html);
   for (const fact of ['1.12 m', '21.8 kg', '22 + 4 servos', '$529', '120 ms', '7.5 kg', '0.43 m/s']) assert.ok(words.includes(fact), `missing ${fact}`);
   assert.equal(words.match(/\(in design and simulation\)/g)?.length, 4, 'each platform says it is in design and simulation');
-  assert.match(words, /a Clove company/);
-  assert.doesNotMatch(words, /Clove Robotics company/i);
   for (const url of ['https://totalkinematics.tech', 'https://totalkinematics.tech/research', 'https://github.com/totalkinematics']) assert.ok(html.includes(`href="${url}"`), `no link to ${url}`);
 });

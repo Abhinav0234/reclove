@@ -21,7 +21,7 @@ const cards = [
   { name: 'total-kinematics', title: 'The body.', line: 'Total Kinematics is the hardware wing of Clove Robotics.', tk: true },
   { name: 'about', title: 'We measure robots by what they finish.', line: 'The company, its name and its principles.' },
   { name: 'careers', title: 'Help us close the loop.', line: 'Hiring builders across machine learning, robotics, hardware and operations.' },
-  { name: 'companies', title: 'Companies', line: 'Total Kinematics, Wiresharks and banû. Each is a Clove company.' },
+  { name: 'companies', title: 'Companies', line: 'Total Kinematics, Wiresharks and banû, under Clove Robotics.' },
 ];
 // ONLY=companies draws one card and leaves the other files as they are.
 const only = process.env.ONLY?.split(',');

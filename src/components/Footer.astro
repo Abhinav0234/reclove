@@ -9,12 +9,7 @@ const year = new Date().getFullYear();
   <div class="wrap">
     <div class="top">
       <div class="who">
-        <!-- The company signature: both wings speak together here. -->
-        <div class="signature">
-          <a href="/" aria-label="Clove Robotics home"><img class="clove" src="/brand/clove/clove-lockup-paper.svg" alt="Clove Robotics" width="131" height="40" /></a>
-          <span class="divider" aria-hidden="true"></span>
-          <a href="/total-kinematics/" aria-label="Total Kinematics"><img class="tk" src="/brand/tk/total-kinematics-horizontal-reverse.svg" alt="Total Kinematics" width="194" height="36" /></a>
-        </div>
+        <a class="home" href="/" aria-label="Clove Robotics home"><img class="clove" src="/brand/clove/clove-lockup-paper.svg" alt="Clove Robotics" width="131" height="40" /></a>
         <p class="muted short">{SHORT_FORM}</p>
       </div>
       <nav class="cols" aria-label="Footer">
@@ -55,26 +50,13 @@ const year = new Date().getFullYear();
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: var(--space-5);
   }
-  .signature {
-    display: flex;
-    align-items: center;
-    gap: var(--space-4);
-  }
-  .signature a {
+  .home {
+    display: inline-block;
     border-radius: var(--radius-1);
   }
   .clove {
     width: auto;
     height: 40px;
-  }
-  .tk {
-    width: auto;
-    height: 36px;
-  }
-  .divider {
-    width: 1px;
-    align-self: stretch;
-    background: var(--line);
   }
   .short {
     margin-top: var(--space-4);
@@ -128,14 +110,8 @@ const year = new Date().getFullYear();
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
       gap: var(--space-5) var(--space-3);
     }
-    .signature {
-      gap: var(--space-3);
-    }
     .clove {
       height: 34px;
-    }
-    .tk {
-      height: 30px;
     }
   }
 </style>

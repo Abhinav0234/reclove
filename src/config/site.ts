@@ -26,8 +26,6 @@ export const ANNOUNCE = {
   href: '/companies/',
 } as const;
 
-/** The endorsement every company carries, in these exact words. */
-export const ENDORSEMENT = 'a Clove company';
 
 /** Clove's companies. Each keeps its own name and its own site. */
 export const COMPANIES = [

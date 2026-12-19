@@ -3,7 +3,6 @@ import Layout from '../layouts/Layout.astro';
 import PageHead from '../components/PageHead.astro';
 import Words from '../components/Words.astro';
 import Arrow from '../components/Arrow.astro';
-import Endorsement from '../components/Endorsement.astro';
 import TKLockup from '../components/TKLockup.astro';
 import WiresharksMark from '../components/WiresharksMark.astro';
 import { COMPANIES, CONTACT_EMAIL, CONTACT_HREF } from '../config/site';
@@ -26,7 +25,7 @@ const [tk, wiresharks, banu] = COMPANIES;
       <article class="company" id={tk.id} aria-labelledby="tk-name">
         <div class="who reveal">
           <h2 id="tk-name" class="sr-only">{tk.name}</h2>
-          <TKLockup size={44} wordmark />
+          <TKLockup size={44} />
         </div>
         <div class="about reveal" style="--d:80ms">
           <p class="lede">Clove’s hardware wing. Total Kinematics designs and builds the robots: humanoids, hands and the instruments around them.</p>
@@ -41,7 +40,6 @@ const [tk, wiresharks, banu] = COMPANIES;
       <article class="company" id={wiresharks.id} aria-labelledby="ws-name">
         <div class="who reveal">
           <h2 id="ws-name" class="h1 name"><WiresharksMark />{wiresharks.name}</h2>
-          <div class="line"><Endorsement wordmark /></div>
         </div>
         <div class="about reveal" style="--d:80ms">
           <p class="lede">Clove’s security wing. Wiresharks builds Raptor, an autonomous cybersecurity agent, and Talon-1, the open-weight model that powers it.</p>
@@ -55,7 +53,6 @@ const [tk, wiresharks, banu] = COMPANIES;
       <article class="company" id={banu.id} aria-labelledby="banu-name">
         <div class="who reveal">
           <h2 id="banu-name" class="h1 name">{banu.name}</h2>
-          <div class="line"><Endorsement wordmark /></div>
         </div>
         <div class="about reveal" style="--d:80ms">
           <p class="lede">banû builds ruggedized sensor arrays and edge-computing platforms for structural firefighting, tactical search operations and hazardous zone mapping.</p>
@@ -104,9 +101,6 @@ const [tk, wiresharks, banu] = COMPANIES;
     display: flex;
     align-items: center;
     gap: 14px;
-  }
-  .line {
-    margin-top: var(--space-3);
   }
   .about {
     max-width: 60ch;
