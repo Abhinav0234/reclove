@@ -140,7 +140,7 @@ if (miss.status !== 404) fail('/404', 'missing page returned ' + miss.status);
 else if (!/Clove/.test(await miss.text())) fail('/404', 'missing page is not the site 404');
 
 await browser.close();
-local?.server.close();
+if (local) local.server.close();
 console.log(`checked ${seen.size} pages x 3 modes, ${assets.size} linked assets: ${[...seen].join(' ')}`);
 if (failures.length) {
   console.log(failures.length + ' failures:\n' + [...new Set(failures)].join('\n'));

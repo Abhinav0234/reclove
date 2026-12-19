@@ -61,7 +61,8 @@ for (const path of paths) {
 
 await check('a path without its trailing slash redirects to the page', async () => {
   const response = await fetch(base + '/models', { redirect: 'manual' });
-  return response.status === 301 && response.headers.get('location') === '/models/' ? null : `status ${response.status}`;
+  // The local server answers 301; Cloudflare's static assets answer 307. Either way the page moves to its slash form.
+  return [301, 307, 308].includes(response.status) && response.headers.get('location') === '/models/' ? null : `status ${response.status}`;
 });
 
 await check('a missing page gets the 404 page with status 404', async () => {
