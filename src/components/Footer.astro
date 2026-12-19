@@ -1,0 +1,141 @@
+---
+import Arrow from './Arrow.astro';
+import { COMPANIES, CONTACT_EMAIL, CONTACT_HREF, NAV, SHORT_FORM } from '../config/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer" data-theme="dark">
+  <div class="wrap">
+    <div class="top">
+      <div class="who">
+        <!-- The company signature: both wings speak together here. -->
+        <div class="signature">
+          <a href="/" aria-label="Clove Robotics home"><img class="clove" src="/brand/clove/clove-lockup-paper.svg" alt="Clove Robotics" width="131" height="40" /></a>
+          <span class="divider" aria-hidden="true"></span>
+          <a href="/total-kinematics/" aria-label="Total Kinematics"><img class="tk" src="/brand/tk/total-kinematics-horizontal-reverse.svg" alt="Total Kinematics" width="194" height="36" /></a>
+        </div>
+        <p class="muted short">{SHORT_FORM}</p>
+      </div>
+      <nav class="cols" aria-label="Footer">
+        <div>
+          <h2 class="small muted">Company</h2>
+          <ul>
+            {NAV.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <h2 class="small muted">Companies</h2>
+          <ul>
+            {COMPANIES.map((company) => <li><a href={company.href} rel="noopener">{company.name} <Arrow out /></a></li>)}
+          </ul>
+        </div>
+        <div>
+          <h2 class="small muted">Contact</h2>
+          <ul>
+            <li><a href={CONTACT_HREF}>{CONTACT_EMAIL}</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="base small muted">
+      <p>© {year} Clove Robotics</p>
+      <p>Footage on this site is from NASA. NASA does not endorse Clove Robotics.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-block: var(--space-6) var(--space-4);
+    border-top: 1px solid var(--line);
+  }
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-5);
+  }
+  .signature {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+  .signature a {
+    border-radius: var(--radius-1);
+  }
+  .clove {
+    width: auto;
+    height: 40px;
+  }
+  .tk {
+    width: auto;
+    height: 36px;
+  }
+  .divider {
+    width: 1px;
+    align-self: stretch;
+    background: var(--line);
+  }
+  .short {
+    margin-top: var(--space-4);
+    max-width: 34ch;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+  h2 {
+    font-weight: 400;
+    margin-bottom: var(--space-3);
+  }
+  li + li {
+    margin-top: 10px;
+  }
+  li a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 160ms var(--ease);
+  }
+  li a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 900px) {
+    .footer {
+      padding-top: 72px;
+    }
+    .top {
+      grid-template-columns: 1fr;
+    }
+    .base {
+      margin-top: 72px;
+    }
+  }
+  @media (max-width: 560px) {
+    .cols {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: var(--space-5) var(--space-3);
+    }
+    .signature {
+      gap: var(--space-3);
+    }
+    .clove {
+      height: 34px;
+    }
+    .tk {
+      height: 30px;
+    }
+  }
+</style>

@@ -1,0 +1,64 @@
+---
+/** Clove's companies as a ruled list: the name, what it builds, and its own site. Names are set in type here; each
+ * company's own mark is on the Companies page. */
+import Arrow from './Arrow.astro';
+import { COMPANIES } from '../config/site';
+---
+
+<ul class="companies">
+  {
+    COMPANIES.map((company, i) => (
+      <li class="reveal" style={`--d:${i * 60}ms`}>
+        <a href={company.href} rel="noopener">
+          <span class="h2 name">{company.name}</span>
+          <span class="what muted">{company.what}</span>
+          <span class="site small">
+            {company.site} <Arrow out />
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  li {
+    border-top: 1px solid var(--line);
+  }
+  li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  a {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 3fr);
+    gap: var(--space-4);
+    align-items: baseline;
+    padding-block: var(--space-4);
+  }
+  .what {
+    max-width: 52ch;
+  }
+  .site {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  a:hover .site {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 900px) {
+    a {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+    .site {
+      justify-content: flex-start;
+      margin-top: var(--space-2);
+    }
+  }
+</style>

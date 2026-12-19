@@ -1,0 +1,79 @@
+---
+import '../../design-system/tokens.css';
+import '@fontsource/instrument-sans/latin-400.css';
+import '@fontsource/instrument-sans/latin-500.css';
+import '@fontsource/instrument-sans/latin-600.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '../styles/global.css';
+import sans400 from '@fontsource/instrument-sans/files/instrument-sans-latin-400-normal.woff2?url';
+import sans600 from '@fontsource/instrument-sans/files/instrument-sans-latin-600-normal.woff2?url';
+import Announce from '../components/Announce.astro';
+import Masthead from '../components/Masthead.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_NAME } from '../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** The page's link preview image: public/og/<og>.png, drawn by scripts/og.mjs. */
+  og: string;
+  ogAlt: string;
+  /** The ground under the title bar at the top of the page. */
+  tone?: 'light' | 'dark';
+  noindex?: boolean;
+}
+
+const { title, description, og, ogAlt, tone = 'light', noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL(`/og/${og}.png`, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content={tone === 'dark' ? '#14171a' : '#f5f2ec'} />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image:alt" content={ogAlt} />
+    <link rel="preload" href={sans600} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={sans400} as="font" type="font/woff2" crossorigin="anonymous" />
+    <slot name="head" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to main content</a>
+    <Announce />
+    <Masthead tone={tone} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import { setupReveal } from '../scripts/reveal';
+      import { setupClips } from '../scripts/clips';
+      import { setupUnderBar } from '../scripts/under-bar';
+      setupReveal();
+      setupClips();
+      setupUnderBar();
+    </script>
+  </body>
+</html>

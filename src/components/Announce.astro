@@ -1,0 +1,61 @@
+---
+import Arrow from './Arrow.astro';
+import { ANNOUNCE } from '../config/site';
+---
+
+<aside class="announce field-clove" aria-label="Announcement">
+  <p class="small">
+    <span class="long">{ANNOUNCE.text}</span>
+    <span class="short">{ANNOUNCE.short}</span>
+    <a href={ANNOUNCE.href}>{ANNOUNCE.link} <Arrow /></a>
+  </p>
+</aside>
+
+<style>
+  .announce {
+    height: var(--announce-h);
+    display: grid;
+    place-items: center;
+    padding-inline: var(--pad);
+  }
+  p {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    white-space: nowrap;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  a:hover {
+    text-decoration-color: var(--ink);
+  }
+  .short {
+    display: none;
+  }
+  @media (max-width: 640px) {
+    .long {
+      display: none;
+    }
+    .short {
+      display: inline;
+    }
+  }
+  @media (max-width: 480px) {
+    .small {
+      font-size: 13px;
+      line-height: 20px;
+    }
+    p {
+      gap: 10px;
+    }
+  }
+</style>

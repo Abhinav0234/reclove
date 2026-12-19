@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Arrow from '../components/Arrow.astro';
+import RingCrop from '../components/RingCrop.astro';
+import { NAV } from '../config/site';
+---
+
+<Layout title="Page not found · Clove Robotics" description="This page is not on cloverobots.com." og="home" ogAlt="Clove Robotics." noindex>
+  <section class="lost" aria-labelledby="lost-title">
+    <RingCrop class="ring" ring="#5a3323" square="#5a3323" />
+    <div class="wrap">
+      <p class="data muted">404</p>
+      <h1 id="lost-title" class="display">This page is not here.</h1>
+      <p class="lede muted">The address may be old, or it may never have existed. These pages do.</p>
+      <ul class="ways">
+        <li><a class="btn btn-solid" href="/">Home <Arrow /></a></li>
+        {NAV.map((item) => <li><a class="btn btn-quiet" href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .lost {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    min-height: max(620px, calc(100svh - var(--announce-h)));
+    padding-block: calc(var(--header-h) + var(--space-5)) var(--space-6);
+    overflow: hidden;
+  }
+  .lost :global(.ring) {
+    position: absolute;
+    right: -14%;
+    bottom: -46%;
+    z-index: -1;
+    width: min(64vw, 900px);
+    max-width: none;
+  }
+  h1 {
+    margin-top: var(--space-2);
+    max-width: 12ch;
+  }
+  .lede {
+    max-width: 36ch;
+    margin-top: var(--space-4);
+  }
+  .ways {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: var(--space-5);
+  }
+  @media (max-width: 900px) {
+    .lost :global(.ring) {
+      right: -30%;
+      bottom: -18%;
+      width: 110vw;
+      opacity: 1;
+    }
+    .lost {
+      align-items: start;
+      padding-bottom: 60vw;
+    }
+  }
+</style>

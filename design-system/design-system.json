@@ -1,0 +1,195 @@
+{
+  "v": 3,
+  "assetGroups": {
+    "Logos": {
+      "files": {
+        "clove-lockup-clove.svg": {
+          "blob": "8c3773707511d182bc8d4f312394fa89",
+          "name": "clove-lockup-clove.svg",
+          "size": 751,
+          "type": "image/svg+xml"
+        },
+        "clove-lockup-ink-mono.svg": {
+          "blob": "88480652f83218b26e39bf68b38b7b4e",
+          "name": "clove-lockup-ink-mono.svg",
+          "size": 751,
+          "type": "image/svg+xml"
+        },
+        "clove-lockup-ink.svg": {
+          "blob": "eb1b89a84aab9a2f02e952e43495699e",
+          "name": "clove-lockup-ink.svg",
+          "size": 751,
+          "type": "image/svg+xml"
+        },
+        "clove-lockup-paper-mono.svg": {
+          "blob": "8bbface614b03786d0015a943724581a",
+          "name": "clove-lockup-paper-mono.svg",
+          "size": 751,
+          "type": "image/svg+xml"
+        },
+        "clove-lockup-paper.svg": {
+          "blob": "280955f522862e23bf905f9c80e35cf3",
+          "name": "clove-lockup-paper.svg",
+          "size": 751,
+          "type": "image/svg+xml"
+        },
+        "clove-mark-clove.svg": {
+          "blob": "870cf6fca0446f5ccd7ae1184d50f704",
+          "name": "clove-mark-clove.svg",
+          "size": 277,
+          "type": "image/svg+xml"
+        },
+        "clove-mark-ink-mono.svg": {
+          "blob": "593d06953e398314ffc643d7f6b7eda2",
+          "name": "clove-mark-ink-mono.svg",
+          "size": 277,
+          "type": "image/svg+xml"
+        },
+        "clove-mark-ink.svg": {
+          "blob": "6fb286897f3d3de020aa19ebe040b552",
+          "name": "clove-mark-ink.svg",
+          "size": 277,
+          "type": "image/svg+xml"
+        },
+        "clove-mark-paper-mono.svg": {
+          "blob": "6d0fdece37967e807b9b319a40697749",
+          "name": "clove-mark-paper-mono.svg",
+          "size": 277,
+          "type": "image/svg+xml"
+        },
+        "clove-mark-paper.svg": {
+          "blob": "f05ce99b0574674d1c982b311e3e6084",
+          "name": "clove-mark-paper.svg",
+          "size": 277,
+          "type": "image/svg+xml"
+        },
+        "clove-wordmark-clove.svg": {
+          "blob": "292a7316b6f488538b7db58402a2c352",
+          "name": "clove-wordmark-clove.svg",
+          "size": 575,
+          "type": "image/svg+xml"
+        },
+        "clove-wordmark-ink-mono.svg": {
+          "blob": "7db0cfda12f655a0b881f822838b7185",
+          "name": "clove-wordmark-ink-mono.svg",
+          "size": 575,
+          "type": "image/svg+xml"
+        },
+        "clove-wordmark-ink.svg": {
+          "blob": "428d6d6bc77e9e1edba2a28fe39575ea",
+          "name": "clove-wordmark-ink.svg",
+          "size": 575,
+          "type": "image/svg+xml"
+        },
+        "clove-wordmark-paper-mono.svg": {
+          "blob": "86f688ac732ea69a17c70500e2c19880",
+          "name": "clove-wordmark-paper-mono.svg",
+          "size": 575,
+          "type": "image/svg+xml"
+        },
+        "clove-wordmark-paper.svg": {
+          "blob": "e894924fadab3c05a251218005c9be31",
+          "name": "clove-wordmark-paper.svg",
+          "size": 575,
+          "type": "image/svg+xml"
+        }
+      },
+      "name": "Logos",
+      "order": [
+        "clove-lockup-ink.svg",
+        "clove-lockup-paper.svg",
+        "clove-lockup-ink-mono.svg",
+        "clove-lockup-paper-mono.svg",
+        "clove-lockup-clove.svg",
+        "clove-wordmark-ink.svg",
+        "clove-wordmark-paper.svg",
+        "clove-wordmark-ink-mono.svg",
+        "clove-wordmark-paper-mono.svg",
+        "clove-wordmark-clove.svg",
+        "clove-mark-ink.svg",
+        "clove-mark-paper.svg",
+        "clove-mark-ink-mono.svg",
+        "clove-mark-paper-mono.svg",
+        "clove-mark-clove.svg"
+      ],
+      "tile": "l"
+    },
+    "Total Kinematics": {
+      "name": "Total Kinematics",
+      "tile": "l",
+      "order": [
+        "total-kinematics-horizontal.svg",
+        "total-kinematics-horizontal-reverse.svg",
+        "total-kinematics-stacked.svg",
+        "tk-mark.svg",
+        "tk-mark-reverse.svg",
+        "tk1.svg"
+      ],
+      "files": {
+        "total-kinematics-horizontal.svg": {
+          "name": "total-kinematics-horizontal.svg",
+          "blob": "52b0bf81bde67f598cedc6206bc49d7a",
+          "size": 5016,
+          "type": "image/svg+xml"
+        },
+        "total-kinematics-horizontal-reverse.svg": {
+          "name": "total-kinematics-horizontal-reverse.svg",
+          "blob": "bbe384fa4c81490b51a50b335799f7a3",
+          "size": 5094,
+          "type": "image/svg+xml"
+        },
+        "total-kinematics-stacked.svg": {
+          "name": "total-kinematics-stacked.svg",
+          "blob": "e6dfdf2cf99aea414c0226885e15407e",
+          "size": 5019,
+          "type": "image/svg+xml"
+        },
+        "tk-mark.svg": {
+          "name": "tk-mark.svg",
+          "blob": "af85e241316b1153e75b0946f3f374d6",
+          "size": 478,
+          "type": "image/svg+xml"
+        },
+        "tk-mark-reverse.svg": {
+          "name": "tk-mark-reverse.svg",
+          "blob": "7e8a7cf1effa200f3bbc011ae5588435",
+          "size": 553,
+          "type": "image/svg+xml"
+        },
+        "tk1.svg": {
+          "name": "tk1.svg",
+          "blob": "33da8d99ed9c1fde775ac731c99c11fc",
+          "size": 765,
+          "type": "image/svg+xml"
+        }
+      }
+    }
+  },
+  "blobs": {},
+  "createdOnFiles": {
+    "at": "2026-12-15T20:36:00Z",
+    "v": 1
+  },
+  "docs": {
+    "readme": "project/README.md",
+    "sections": [
+      "project/naming.md",
+      "project/voice.md"
+    ]
+  },
+  "groups": [
+    "Logos",
+    "Total Kinematics"
+  ],
+  "lastChange": {
+    "by": "Tarushv Kosgi",
+    "at": "2026-12-15T21:00:00Z",
+    "via": "Claude chat",
+    "note": "Added the Total Kinematics logo files and endorsed lockup"
+  },
+  "layout": "files",
+  "libraries": [],
+  "namespace": "Clove",
+  "sections": {},
+  "title": "Clove Robotics"
+}

@@ -1,0 +1,11 @@
+---
+/** A 1.5px square-cap arrow on a 14px box: right for a link on this site, out for a link that leaves it. */
+interface Props {
+  out?: boolean;
+}
+const { out = false } = Astro.props;
+---
+
+<svg class="arrow" viewBox="0 0 14 14" aria-hidden="true">
+  {out ? <path d="M4 10 L10 4 M5 4 H10 V9" /> : <path d="M2 7 H12 M8 3 L12 7 L8 11" />}
+</svg>

@@ -1,0 +1,34 @@
+---
+/** The Total Kinematics logo with its endorsement line (design-system TKLockup). `ground` picks the logo file:
+ * the reverse file carries its own #15171C block, so it goes straight on Ink and never on a raised card. */
+import Endorsement from './Endorsement.astro';
+
+interface Props {
+  ground?: 'light' | 'dark';
+  /** Logo height in px. The endorsement lines up with the wordmark, which starts one logo height in. */
+  size?: number;
+  /** Set the endorsement with the Clove wordmark file in place of the typed word. */
+  wordmark?: boolean;
+}
+const { ground = 'light', size = 44, wordmark = false } = Astro.props;
+const file = ground === 'dark' ? 'total-kinematics-horizontal-reverse' : 'total-kinematics-horizontal';
+const width = Math.round((size * 3218.6) / 597.1);
+---
+
+<div class="tk-lockup" style={`--size:${size}px`}>
+  <img src={`/brand/tk/${file}.svg`} alt="Total Kinematics" width={width} height={size} />
+  <div class="line"><Endorsement ground={ground} wordmark={wordmark} /></div>
+</div>
+
+<style>
+  img {
+    height: var(--size);
+    width: auto;
+    /* The file has its own margin; pull the mark back to the text edge. */
+    margin-left: calc(var(--size) * -0.1);
+  }
+  .line {
+    margin-top: var(--space-3);
+    padding-left: calc(var(--size) * 0.9);
+  }
+</style>

@@ -1,0 +1,397 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Clip from '../components/Clip.astro';
+import Words from '../components/Words.astro';
+import Arrow from '../components/Arrow.astro';
+import LoopRun from '../components/LoopRun.astro';
+import BodiesDiagram from '../components/BodiesDiagram.astro';
+import Companies from '../components/Companies.astro';
+import RingCrop from '../components/RingCrop.astro';
+import Stage from '../components/Stage.astro';
+import TKLockup from '../components/TKLockup.astro';
+import { ENDORSEMENT, PRINCIPLES, TAGLINE } from '../config/site';
+---
+
+<Layout
+  title="Clove Robotics: execution models and the robots that run them"
+  description="Clove Robotics builds execution models: robot foundation models that run a closed loop of seeing, acting and seeing again until the task is finished. For the home and for space."
+  og="home"
+  ogAlt="Clove Robotics. Vision. Action. Execution."
+>
+  <link slot="head" rel="preload" as="image" href="/media/orbit.webp" type="image/webp" fetchpriority="high" />
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="frame" data-theme="dark" data-hero>
+      <Clip name="orbit" fill lead class="hero-clip" />
+      <div class="scrim" aria-hidden="true"></div>
+      <div class="copy" data-hero-copy>
+        <h1 id="hero-title" class="hero-title words"><Words text={TAGLINE} /></h1>
+        <p class="lede reveal" style="--d:320ms">Clove Robotics builds execution models and the robots that run them, for the home and for space.</p>
+        <div class="actions reveal" style="--d:420ms">
+          <a class="btn btn-solid" href="/models/">Execution models <Arrow /></a>
+          <a class="btn btn-quiet" href="/total-kinematics/">Total Kinematics</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <LoopRun id="run" />
+
+  <section class="section" id="any-body" aria-labelledby="any-body-title">
+    <div class="wrap">
+      <h2 id="any-body-title" class="statement words"><Words text="One model. Any body." /></h2>
+      <div class="under">
+        <div class="reveal">
+          <p class="lede">Clove’s models are designed to run on robots from any manufacturer, with minimal fine-tuning for each new body.</p>
+          <p class="muted gap">Total Kinematics platforms are one body among several. This is a design goal. We have published no results on any body yet.</p>
+        </div>
+      </div>
+      <div class="reveal diagram">
+        <BodiesDiagram id="home-bodies" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section wings" id="wings" data-theme="dark" aria-labelledby="wings-title">
+    <div class="wrap wings-grid">
+      <div class="wings-copy">
+        <h2 id="wings-title" class="statement words"><Words text="The mind and the body." /></h2>
+        <p class="lede muted reveal">Clove builds the models. Total Kinematics builds the robots. Wiresharks keeps both secure.</p>
+        <div class="wing reveal">
+          <h3 class="h2">Execution models</h3>
+          <p class="muted">One model family that takes in video and puts out robot actions, in a closed loop.</p>
+          <a class="link" href="/models/">How the loop works <Arrow /></a>
+        </div>
+        <div class="wing reveal">
+          <TKLockup ground="dark" size={40} />
+          <p class="muted">Total Kinematics designs and builds the robots: humanoids, hands and the instruments around them.</p>
+          <a class="link" href="/total-kinematics/">See the platforms <Arrow /></a>
+        </div>
+      </div>
+      <figure class="wings-stage reveal">
+        <Stage model="tk1" label="A hidden-line CAD drawing of the TK1 humanoid, walking in place in simulation." />
+        {/* ui-smell-ok: design-system label style, captioning what the drawing is and that it is not hardware */}
+        <figcaption class="label muted">TK1 · CAD drawing, not hardware · Walk simulated in MuJoCo</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section pairing" id="kitchen-to-orbit" aria-labelledby="pairing-title">
+    <div class="wrap">
+      <h2 id="pairing-title" class="statement words"><Words text="From the kitchen to orbit." /></h2>
+      <div class="under">
+        <p class="lede reveal">The same laws hold in a kitchen and in orbit. Clove builds one loop for both and holds it to one standard: the task is finished.</p>
+      </div>
+      <div class="pair">
+        <article class="place home field-clove reveal">
+          <RingCrop class="ring" ring="#f5f2ec" square="#f5f2ec" />
+          <div class="place-copy">
+            <h3 class="h2">For the home</h3>
+            <p>A cleared table. A loaded dishwasher. Folded laundry. The chore counts when it is complete.</p>
+            <p class="small note">We have no home footage yet. Our first runs will be shown here uncut, at 1x speed.</p>
+          </div>
+        </article>
+        <article class="place space reveal" data-theme="dark" style="--d:80ms">
+          <Clip name="grasp" fill />
+          <div class="place-copy">
+            <h3 class="h2">For space</h3>
+            <p>Capture, inspection and repair. Long tasks, where a slip must be recovered and the work completed.</p>
+          </div>
+        </article>
+      </div>
+      <p class="small muted credit reveal">The footage is NASA’s, of NASA and partner hardware. It does not show a Clove robot or a Clove result.</p>
+    </div>
+  </section>
+
+  <section class="section raised" id="companies" aria-labelledby="companies-title">
+    <div class="wrap">
+      <div class="band-head">
+        <h2 id="companies-title" class="statement words"><Words text="Companies" /></h2>
+        <p class="lede muted reveal">Each is {ENDORSEMENT}, with its own name and its own site.</p>
+      </div>
+      <Companies />
+      <a class="link more reveal" href="/companies/">About the companies <Arrow /></a>
+    </div>
+  </section>
+
+  <section class="section closing" id="status" aria-labelledby="closing-title">
+    <div class="wrap">
+      <h2 id="closing-title" class="statement words"><Words text="We measure robots by what they finish." /></h2>
+      <ul class="index">
+        <li class="reveal">
+          <h3 class="h3">Research</h3>
+          <p class="muted">Clove’s execution models are in research. We have no results to show, so this site shows none.</p>
+          <a class="link" href="/models/#measures">What we will measure <Arrow /></a>
+        </li>
+        <li class="reveal" style="--d:60ms">
+          <h3 class="h3">Principles</h3>
+          <p class="muted">{PRINCIPLES.map((p) => p.name).join(' ')}</p>
+          <a class="link" href="/about/#principles">Read the principles <Arrow /></a>
+        </li>
+        <li class="reveal" style="--d:120ms">
+          <h3 class="h3">Careers</h3>
+          <p class="muted">Clove is hiring builders across machine learning, robotics, hardware and operations.</p>
+          <a class="link" href="/careers/">Work at Clove <Arrow /></a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  // The hero's words drift up and fade as the page leaves the hero, and come back on the way up.
+  const frame = document.querySelector<HTMLElement>('[data-hero]');
+  const copy = frame?.querySelector<HTMLElement>('[data-hero-copy]');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (frame && copy) {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const t = motion.matches ? 0 : Math.min(1, Math.max(0, window.scrollY / (frame.offsetHeight * 0.7)));
+      copy.style.setProperty('--leave', (t * t * (3 - 2 * t)).toFixed(3));
+    };
+    const schedule = () => {
+      if (!raf && window.scrollY < frame.offsetHeight * 1.5) raf = requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', schedule, { passive: true });
+    motion.addEventListener('change', update);
+    update();
+  }
+</script>
+
+<style>
+  /* The hero is a frame of footage set into the page, with the title bar clear above it. */
+  .hero {
+    padding: var(--header-h) var(--bar-inset) var(--bar-inset);
+  }
+  .frame {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: end;
+    height: calc(100vh - var(--announce-h) - var(--header-h) - var(--bar-inset));
+    height: calc(100svh - var(--announce-h) - var(--header-h) - var(--bar-inset));
+    min-height: 520px;
+    padding: var(--space-5) var(--pad) clamp(96px, 14vh, 136px);
+    overflow: hidden;
+    background: #14171a;
+  }
+  .hero :global(.hero-clip) {
+    --clip-pad: var(--space-4);
+  }
+  .space {
+    --clip-pad: var(--space-4);
+  }
+  .scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgb(20 23 26 / 0.32);
+  }
+  .copy {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    opacity: calc(1 - var(--leave, 0) * 1.2);
+    transform: translate3d(0, calc(var(--leave, 0) * -56px), 0);
+  }
+  .hero .lede {
+    max-width: 40ch;
+    margin: var(--space-4) auto 0;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: var(--space-4);
+  }
+
+  /* A section opens on one large sentence. What explains it sits under it, set to the right. */
+  .statement {
+    max-width: 18ch;
+  }
+  .under {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-5);
+    margin-top: var(--space-5);
+  }
+  .under > * {
+    grid-column: 2;
+    max-width: 56ch;
+  }
+  .gap {
+    margin-top: var(--space-3);
+  }
+  .diagram {
+    margin-top: var(--space-6);
+  }
+
+  .wings-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-5);
+    align-items: center;
+  }
+  .wings-copy .lede {
+    margin-top: var(--space-4);
+    max-width: 30ch;
+  }
+  .wing {
+    margin-top: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--line);
+  }
+  .wing:first-of-type {
+    margin-top: var(--space-5);
+  }
+  .wing > p {
+    margin: var(--space-2) 0 var(--space-3);
+    max-width: 44ch;
+  }
+  .wing :global(.tk-lockup) + p {
+    margin-top: var(--space-3);
+  }
+  .wings-stage :global(.stage) {
+    aspect-ratio: 1 / 1;
+    max-height: 660px;
+    width: 100%;
+  }
+  .wings-stage figcaption {
+    margin-top: var(--space-2);
+  }
+
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+  .place {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-height: 560px;
+    padding: var(--space-4);
+    overflow: hidden;
+  }
+  .place-copy {
+    position: relative;
+    z-index: 3;
+    max-width: 30ch;
+  }
+  .place-copy p {
+    margin-top: var(--space-2);
+  }
+  .home :global(.ring) {
+    position: absolute;
+    right: -4%;
+    bottom: -46%;
+    z-index: -1;
+    width: 78%;
+    max-width: none;
+  }
+  .place-copy .note {
+    margin-top: var(--space-3);
+    color: var(--ink-muted);
+  }
+  /* The clip's caption sits at the foot of the panel; the copy keeps the head. */
+  .space::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 50% 0;
+    z-index: 1;
+    background: linear-gradient(to bottom, rgb(20 23 26 / 0.78), rgb(20 23 26 / 0));
+    pointer-events: none;
+  }
+  .credit {
+    margin-top: var(--space-3);
+  }
+
+  .band-head {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-5);
+    align-items: end;
+    margin-bottom: var(--space-5);
+  }
+  .band-head .lede {
+    max-width: 40ch;
+  }
+  .more {
+    margin-top: var(--space-4);
+  }
+
+  .index {
+    margin-top: var(--space-6);
+  }
+  .index li {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 3fr);
+    gap: var(--space-4);
+    align-items: baseline;
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--line);
+  }
+  .index li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .index p {
+    max-width: 52ch;
+  }
+  .index .link {
+    justify-self: end;
+  }
+
+  @media (max-width: 900px) {
+    .under,
+    .wings-grid,
+    .pair,
+    .band-head,
+    .index li {
+      grid-template-columns: 1fr;
+    }
+    .under {
+      gap: 0;
+      margin-top: var(--space-4);
+    }
+    .under > * {
+      grid-column: 1;
+    }
+    .diagram,
+    .pair,
+    .index {
+      margin-top: var(--space-5);
+    }
+    .band-head {
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+    .index li {
+      gap: var(--space-2);
+    }
+    .index .link {
+      justify-self: start;
+      margin-top: var(--space-2);
+    }
+    .place {
+      min-height: 440px;
+    }
+    .frame {
+      padding-bottom: 112px;
+    }
+    .actions {
+      flex-wrap: nowrap;
+      gap: 8px;
+    }
+    .actions :global(.btn) {
+      padding-inline: 14px;
+    }
+    .hero :global(.hero-clip .still),
+    .hero :global(.hero-clip video) {
+      object-position: 26% 50%;
+    }
+  }
+</style>

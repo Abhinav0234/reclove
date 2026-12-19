@@ -1,0 +1,44 @@
+---
+import { PRINCIPLES } from '../config/site';
+---
+
+<ol class="principles">
+  {
+    PRINCIPLES.map((p, i) => (
+      <li class="reveal" style={`--d:${i * 50}ms`}>
+        <span class="data n">{i + 1}</span>
+        <h3 class="h2">{p.name}</h3>
+        <p class="muted">{p.text}</p>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .principles li {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--space-4);
+    align-items: baseline;
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--line);
+  }
+  .principles li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .n {
+    color: var(--ink-muted);
+  }
+  p {
+    max-width: 52ch;
+  }
+  @media (max-width: 760px) {
+    .principles li {
+      grid-template-columns: 32px minmax(0, 1fr);
+      row-gap: var(--space-2);
+    }
+    p {
+      grid-column: 2;
+    }
+  }
+</style>

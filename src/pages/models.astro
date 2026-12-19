@@ -1,0 +1,218 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import Words from '../components/Words.astro';
+import Arrow from '../components/Arrow.astro';
+import LoopDiagram from '../components/LoopDiagram.astro';
+
+const measures = [
+  {
+    name: 'Completion',
+    ask: 'Did the task get finished?',
+    text: 'A run counts only when the whole task is complete. We will report completion as a count over trials, with the percentage beside it.',
+  },
+  {
+    name: 'Recoveries',
+    ask: 'When something went wrong, did the robot correct it?',
+    text: 'A grasp slips. An object moves. We count each recovery and report it with the run it happened in.',
+  },
+  {
+    name: 'Long horizons',
+    ask: 'How long does the loop stay closed?',
+    text: 'Real tasks have many steps. We will report how long a robot works without a person stepping in.',
+  },
+];
+const status = [
+  { k: 'Stage', v: 'Research' },
+  { k: 'Results published', v: 'None yet' },
+  { k: 'Footage', v: '1x speed, uncut' },
+];
+const intents = ['We measure robots by what they finish.', 'Built to run on robots we did not make.', 'Everything we show runs at 1x speed.'];
+---
+
+<Layout
+  title="Execution models · Clove Robotics"
+  description="An execution model takes in video and puts out robot actions in a closed loop, until the task is finished. How the loop works, what Clove measures, and where the research stands."
+  og="models"
+  ogAlt="Execution models. Clove Robotics."
+>
+  <PageHead title="Execution models">
+    <p>An execution model takes in video and puts out robot actions in real time. Then it looks at what happened and acts again, until the task is finished.</p>
+  </PageHead>
+
+  <section class="status-band" aria-label="Status">
+    <div class="wrap">
+      <dl class="status reveal">
+        {
+          status.map((row) => (
+            <div>
+              <dt class="small muted">{row.k}</dt>
+              <dd class="h3">{row.v}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="what" aria-labelledby="what-title">
+    <div class="wrap split">
+      <h2 id="what-title" class="h1 words"><Words text="Built to finish the task." /></h2>
+      <div class="prose reveal">
+        <p class="lede">Most robot models are built to predict the next move. Clove Robotics builds models to finish the task. We call them execution models.</p>
+        <p class="muted">The model watches what its last move did, then picks the next one. That closed loop is what lets a robot keep going, recover from a slip, and complete the work.</p>
+        <p class="muted">One model family is designed to work across any manufacturer’s robots, in homes and in space.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section raised" id="loop" aria-labelledby="loop-title">
+    <div class="wrap">
+      <div class="split">
+        <h2 id="loop-title" class="h1 words"><Words text="How the loop works" /></h2>
+        <p class="lede reveal">Four steps, drawn closed. The loop returns to its start until the goal is met.</p>
+      </div>
+      <div class="block reveal">
+        <LoopDiagram id="models-loop" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="measures" aria-labelledby="measures-title">
+    <div class="wrap">
+      <div class="split">
+        <h2 id="measures-title" class="h1 words"><Words text="What Clove measures" /></h2>
+        <p class="lede reveal">Three questions about a run. Each one asks about the finished task.</p>
+      </div>
+      <ol class="measures">
+        {
+          measures.map((m, i) => (
+            <li class="reveal" style={`--d:${i * 60}ms`}>
+              <h3 class="h2">{m.name}</h3>
+              <p class="h3 ask">{m.ask}</p>
+              <p class="muted">{m.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="conditions reveal">Every number will carry its conditions: which robot, how many trials, what counted as success. If there is no room for the conditions, there is no room for the number.</p>
+    </div>
+  </section>
+
+  <section class="section intents" data-theme="dark" aria-label="What we intend">
+    <div class="wrap">
+      <p class="small muted reveal">Until results exist, we say what we intend.</p>
+      <ul>
+        {intents.map((line, i) => <li class="h1 reveal" style={`--d:${i * 80}ms`}>{line}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="status" aria-labelledby="status-title">
+    <div class="wrap split">
+      <h2 id="status-title" class="h1 words"><Words text="Research stage. No results yet." /></h2>
+      <div class="prose reveal">
+        <p class="lede">Clove’s execution models are in research. We have not published a result, a benchmark or a run.</p>
+        <p class="muted">When we do, it will be uncut video at 1x speed, with stated conditions and failures included.</p>
+        <p class="muted">The robots will be our own, built by Total Kinematics, and robots from other makers. The model is not tied to one body.</p>
+        <div class="links">
+          <a class="btn btn-solid" href="/total-kinematics/">Total Kinematics <Arrow /></a>
+          <a class="btn btn-quiet" href="/about/">About Clove</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .status {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-block: 1px solid var(--line);
+  }
+  .status > div {
+    padding: var(--space-4) var(--space-4) var(--space-4) 0;
+  }
+  .status > div + div {
+    padding-left: var(--space-4);
+    border-left: 1px solid var(--line);
+  }
+  .status dd {
+    margin-top: 2px;
+  }
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-5);
+    align-items: start;
+  }
+  .split > :last-child {
+    max-width: 60ch;
+  }
+  .prose p + p {
+    margin-top: var(--space-3);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: var(--space-4);
+  }
+  .block {
+    margin-top: var(--space-5);
+  }
+  .measures {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+    margin-top: var(--space-5);
+  }
+  .measures li {
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--ink);
+  }
+  .ask {
+    margin: var(--space-2) 0 var(--space-3);
+  }
+  .conditions {
+    max-width: 60ch;
+    margin-top: var(--space-5);
+    padding: var(--space-4);
+    background: var(--clove-soft);
+  }
+  .intents ul {
+    margin-top: var(--space-4);
+  }
+  .intents li {
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--line);
+  }
+  .intents li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  @media (max-width: 900px) {
+    .split,
+    .measures {
+      grid-template-columns: 1fr;
+    }
+    .split {
+      gap: var(--space-4);
+    }
+    .measures {
+      gap: var(--space-4);
+    }
+  }
+  @media (max-width: 620px) {
+    .status {
+      grid-template-columns: 1fr;
+    }
+    .status > div,
+    .status > div + div {
+      padding: var(--space-3) 0;
+      border-left: 0;
+    }
+    .status > div + div {
+      border-top: 1px solid var(--line);
+    }
+  }
+</style>

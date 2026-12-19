@@ -1,0 +1,206 @@
+{
+  "manifestVersion": 3,
+  "name": "Clove Robotics",
+  "namespace": "Clove",
+  "files": [
+    "assets/Logos/README.md",
+    "components/Logo/README.md",
+    "components/LoopDiagram/README.md",
+    "naming.md",
+    "tokens.css",
+    "voice.md"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "Logo",
+      "group": "Brand",
+      "summary": "The Clove lockup, wordmark and mark on the three grounds they are allowed on."
+    },
+    {
+      "name": "LoopDiagram",
+      "group": "Graphics",
+      "summary": "The house style for any process diagram: the loop drawn closed, 1.5px ink strokes, square nodes, flat-cut arrowheads, label captions, and exactly one signal no…"
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Logos",
+      "tile": "l",
+      "order": [
+        "clove-lockup-ink.svg",
+        "clove-lockup-paper.svg",
+        "clove-lockup-ink-mono.svg",
+        "clove-lockup-paper-mono.svg",
+        "clove-lockup-clove.svg",
+        "clove-wordmark-ink.svg",
+        "clove-wordmark-paper.svg",
+        "clove-wordmark-ink-mono.svg",
+        "clove-wordmark-paper-mono.svg",
+        "clove-wordmark-clove.svg",
+        "clove-mark-ink.svg",
+        "clove-mark-paper.svg",
+        "clove-mark-ink-mono.svg",
+        "clove-mark-paper-mono.svg",
+        "clove-mark-clove.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Logos/clove-lockup-ink.svg",
+          "id": "eb1b89a84aab9a2f02e952e43495699e"
+        },
+        {
+          "path": "assets/Logos/clove-lockup-paper.svg",
+          "id": "280955f522862e23bf905f9c80e35cf3"
+        },
+        {
+          "path": "assets/Logos/clove-lockup-ink-mono.svg",
+          "id": "88480652f83218b26e39bf68b38b7b4e"
+        },
+        {
+          "path": "assets/Logos/clove-lockup-paper-mono.svg",
+          "id": "8bbface614b03786d0015a943724581a"
+        },
+        {
+          "path": "assets/Logos/clove-lockup-clove.svg",
+          "id": "8c3773707511d182bc8d4f312394fa89"
+        },
+        {
+          "path": "assets/Logos/clove-wordmark-ink.svg",
+          "id": "428d6d6bc77e9e1edba2a28fe39575ea"
+        },
+        {
+          "path": "assets/Logos/clove-wordmark-paper.svg",
+          "id": "e894924fadab3c05a251218005c9be31"
+        },
+        {
+          "path": "assets/Logos/clove-wordmark-ink-mono.svg",
+          "id": "7db0cfda12f655a0b881f822838b7185"
+        },
+        {
+          "path": "assets/Logos/clove-wordmark-paper-mono.svg",
+          "id": "86f688ac732ea69a17c70500e2c19880"
+        },
+        {
+          "path": "assets/Logos/clove-wordmark-clove.svg",
+          "id": "292a7316b6f488538b7db58402a2c352"
+        },
+        {
+          "path": "assets/Logos/clove-mark-ink.svg",
+          "id": "6fb286897f3d3de020aa19ebe040b552"
+        },
+        {
+          "path": "assets/Logos/clove-mark-paper.svg",
+          "id": "f05ce99b0574674d1c982b311e3e6084"
+        },
+        {
+          "path": "assets/Logos/clove-mark-ink-mono.svg",
+          "id": "593d06953e398314ffc643d7f6b7eda2"
+        },
+        {
+          "path": "assets/Logos/clove-mark-paper-mono.svg",
+          "id": "6d0fdece37967e807b9b319a40697749"
+        },
+        {
+          "path": "assets/Logos/clove-mark-clove.svg",
+          "id": "870cf6fca0446f5ccd7ae1184d50f704"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Logos/clove-lockup-clove.svg": {
+        "store": "blob",
+        "id": "8c3773707511d182bc8d4f312394fa89",
+        "bytes": 751,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/clove-lockup-ink-mono.svg": {
+        "store": "blob",
+        "id": "88480652f83218b26e39bf68b38b7b4e",
+        "bytes": 751,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/clove-lockup-ink.svg": {
+        "store": "blob",
+        "id": "eb1b89a84aab9a2f02e952e43495699e",
+        "bytes": 751,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/clove-lockup-paper-mono.svg": {
+        "store": "blob",
+        "id": "8bbface614b03786d0015a943724581a",
+        "bytes": 751,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/clove-lockup-paper.svg": {
+        "store": "blob",
+        "id": "280955f522862e23bf905f9c80e35cf3",
+        "bytes": 751,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/clove-mark-clove.svg": {
+        "store": "blob",
+        "id": "870cf6fca0446f5ccd7ae1184d50f704",
+        "bytes": 277,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/clove-mark-ink-mono.svg": {
+        "store": "blob",
+        "id": "593d06953e398314ffc643d7f6b7eda2",
+        "bytes": 277,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/clove-mark-ink.svg": {
+        "store": "blob",
+        "id": "6fb286897f3d3de020aa19ebe040b552",
+        "bytes": 277,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/clove-mark-paper-mono.svg": {
+        "store": "blob",
+        "id": "6d0fdece37967e807b9b319a40697749",
+        "bytes": 277,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/clove-mark-paper.svg": {
+        "store": "blob",
+        "id": "f05ce99b0574674d1c982b311e3e6084",
+        "bytes": 277,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/clove-wordmark-clove.svg": {
+        "store": "blob",
+        "id": "292a7316b6f488538b7db58402a2c352",
+        "bytes": 575,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/clove-wordmark-ink-mono.svg": {
+        "store": "blob",
+        "id": "7db0cfda12f655a0b881f822838b7185",
+        "bytes": 575,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/clove-wordmark-ink.svg": {
+        "store": "blob",
+        "id": "428d6d6bc77e9e1edba2a28fe39575ea",
+        "bytes": 575,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/clove-wordmark-paper-mono.svg": {
+        "store": "blob",
+        "id": "86f688ac732ea69a17c70500e2c19880",
+        "bytes": 575,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/clove-wordmark-paper.svg": {
+        "store": "blob",
+        "id": "e894924fadab3c05a251218005c9be31",
+        "bytes": 575,
+        "type": "image/svg+xml"
+      }
+    },
+    "blobBytesUsed": 8015
+  }
+}

@@ -1,0 +1,130 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import Words from '../components/Words.astro';
+import Arrow from '../components/Arrow.astro';
+import Endorsement from '../components/Endorsement.astro';
+import TKLockup from '../components/TKLockup.astro';
+import WiresharksMark from '../components/WiresharksMark.astro';
+import { COMPANIES, CONTACT_EMAIL, CONTACT_HREF } from '../config/site';
+
+const [tk, wiresharks, banu] = COMPANIES;
+---
+
+<Layout
+  title="Companies · Clove Robotics"
+  description="The companies of Clove Robotics: Total Kinematics builds the robots, Wiresharks secures them, and banû builds sensor arrays for hazardous work."
+  og="companies"
+  ogAlt="The companies of Clove Robotics."
+>
+  <PageHead title="Companies">
+    <p>Three companies work under Clove Robotics. Each keeps its own name and its own site.</p>
+  </PageHead>
+
+  <section class="list" aria-label="Companies">
+    <div class="wrap">
+      <article class="company" id={tk.id} aria-labelledby="tk-name">
+        <div class="who reveal">
+          <h2 id="tk-name" class="sr-only">{tk.name}</h2>
+          <TKLockup size={44} wordmark />
+        </div>
+        <div class="about reveal" style="--d:80ms">
+          <p class="lede">Clove’s hardware wing. Total Kinematics designs and builds the robots: humanoids, hands and the instruments around them.</p>
+          <p class="muted">Its platforms are in design and simulation. Clove’s execution models are designed to run on them, and on robots from other makers.</p>
+          <div class="links">
+            <a class="link" href="/total-kinematics/">See the platforms <Arrow /></a>
+            <a class="link" href={tk.href} rel="noopener">{tk.site} <Arrow out /></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="company" id={wiresharks.id} aria-labelledby="ws-name">
+        <div class="who reveal">
+          <h2 id="ws-name" class="h1 name"><WiresharksMark />{wiresharks.name}</h2>
+          <div class="line"><Endorsement wordmark /></div>
+        </div>
+        <div class="about reveal" style="--d:80ms">
+          <p class="lede">Clove’s security wing. Wiresharks builds Raptor, an autonomous cybersecurity agent, and Talon-1, the open-weight model that powers it.</p>
+          <p class="muted">It is responsible for the security of Clove’s models, robots and the networks they run on.</p>
+          <div class="links">
+            <a class="link" href={wiresharks.href} rel="noopener">{wiresharks.site} <Arrow out /></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="company" id={banu.id} aria-labelledby="banu-name">
+        <div class="who reveal">
+          <h2 id="banu-name" class="h1 name">{banu.name}</h2>
+          <div class="line"><Endorsement wordmark /></div>
+        </div>
+        <div class="about reveal" style="--d:80ms">
+          <p class="lede">banû builds ruggedized sensor arrays and edge-computing platforms for structural firefighting, tactical search operations and hazardous zone mapping.</p>
+          <div class="links">
+            <a class="link" href={banu.href} rel="noopener">{banu.site} <Arrow out /></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section contact" data-theme="dark" id="contact" aria-labelledby="contact-title">
+    <div class="wrap split">
+      <h2 id="contact-title" class="h1 words"><Words text="Write to us." /></h2>
+      <div class="reveal">
+        <p class="lede">One address reaches Clove and every company on this page.</p>
+        <div class="links">
+          <a class="btn btn-solid" href={CONTACT_HREF}>{CONTACT_EMAIL} <Arrow out /></a>
+          <a class="btn btn-quiet" href="/about/">About Clove</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .list {
+    padding-bottom: var(--section);
+  }
+  .company,
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-5);
+    align-items: start;
+  }
+  .company {
+    padding-block: clamp(48px, 6vw, 88px);
+    border-top: 1px solid var(--line);
+    scroll-margin-top: calc(var(--bar-h) + var(--bar-inset) * 2);
+  }
+  .company:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .name {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .line {
+    margin-top: var(--space-3);
+  }
+  .about {
+    max-width: 60ch;
+  }
+  .about .muted {
+    margin-top: var(--space-3);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px var(--space-4);
+    margin-top: var(--space-4);
+  }
+  @media (max-width: 900px) {
+    .company,
+    .split {
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+  }
+</style>

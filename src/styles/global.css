@@ -1,0 +1,359 @@
+/* Clove Robotics site. Colour, type, spacing and radius come from design-system/tokens.css.
+   An Ink section sets data-theme="dark", which re-points every colour token for what is inside it. */
+
+@property --glass-a {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: rgb(245 242 236 / 0);
+}
+@property --glass-b {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: rgb(245 242 236 / 0);
+}
+
+:root {
+  --pad: clamp(20px, 4vw, 48px);
+  --wrap: 1200px;
+  --announce-h: 40px;
+  --header-h: 76px;
+  --bar-h: 56px;
+  --bar-inset: 16px;
+  --bar-radius: 16px;
+  --section: clamp(88px, 11vw, 168px);
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.2, 0.6, 0.2, 1);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--bar-h) + var(--bar-inset) * 2);
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: var(--text-body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[data-theme='dark'] {
+  background: var(--surface);
+  color: var(--ink);
+  color-scheme: dark;
+}
+
+/* A clove field: the brand colour as a quiet ground, with its own text colours. */
+.field-clove {
+  --surface: #5a3323;
+  --ink: #f5f2ec;
+  --ink-muted: #dccfc5;
+  --line: #7a5443;
+  --focus-ring: #f5f2ec;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+dl,
+dd,
+ol,
+ul {
+  margin: 0;
+}
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--clove-soft);
+  color: var(--ink);
+}
+
+/* Type: the token styles, with the two largest stepping down on narrow screens. */
+.display {
+  font: var(--text-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+/* Two steps above the token scale, for the home hero line and for the one large sentence a section opens on. */
+.hero-title {
+  font: 600 clamp(44px, 6.6vw, 96px) / 1 var(--font-sans);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.statement {
+  font: 600 clamp(30px, 4.2vw, 60px) / 1.08 var(--font-sans);
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+.h1 {
+  font: var(--text-h1);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.h2 {
+  font: var(--text-h2);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.h3 {
+  font: var(--text-h3);
+}
+.body {
+  font: var(--text-body);
+}
+.small {
+  font: var(--text-small);
+}
+.label {
+  font: var(--text-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.data {
+  font: var(--text-data);
+  font-variant-numeric: tabular-nums;
+}
+.lede {
+  font: 400 20px/30px var(--font-sans);
+  text-wrap: pretty;
+}
+.muted {
+  color: var(--ink-muted);
+}
+.measure {
+  max-width: 72ch;
+}
+p {
+  text-wrap: pretty;
+}
+
+@media (max-width: 900px) {
+  .display {
+    font-size: 46px;
+    line-height: 50px;
+  }
+  .h1 {
+    font-size: 32px;
+    line-height: 38px;
+  }
+  .h2 {
+    font-size: 24px;
+    line-height: 30px;
+  }
+  .lede {
+    font-size: 18px;
+    line-height: 28px;
+  }
+}
+@media (max-width: 480px) {
+  .display {
+    font-size: 38px;
+    line-height: 42px;
+  }
+}
+
+/* Layout */
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wrap) + var(--pad) * 2);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+.section {
+  padding-block: var(--section);
+}
+.rule {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 0;
+}
+.raised {
+  background: var(--surface-raised);
+}
+main {
+  overflow-x: clip;
+}
+
+.skip {
+  position: absolute;
+  left: var(--pad);
+  top: 8px;
+  z-index: 100;
+  padding: 8px 12px;
+  border-radius: var(--radius-1);
+  background: var(--ink);
+  color: var(--surface);
+  font: var(--text-small);
+  transform: translateY(-200%);
+}
+.skip:focus-visible {
+  transform: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Buttons and links */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-1);
+  font: 500 15px/20px var(--font-sans);
+  white-space: nowrap;
+  transition:
+    background-color 160ms var(--ease),
+    color 160ms var(--ease),
+    border-color 160ms var(--ease);
+}
+.btn-solid {
+  background: var(--ink);
+  color: var(--surface);
+}
+.btn-solid:hover {
+  background: color-mix(in srgb, var(--ink) 86%, var(--surface));
+  border-color: color-mix(in srgb, var(--ink) 86%, var(--surface));
+}
+.btn-quiet {
+  border-color: color-mix(in srgb, var(--ink) 38%, transparent);
+}
+.btn-quiet:hover {
+  border-color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.arrow {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: square;
+  transition: transform 160ms var(--ease);
+}
+a:hover > .arrow,
+.btn:hover > .arrow {
+  transform: translateX(2px);
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ink) 32%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 160ms var(--ease);
+}
+.link:hover {
+  text-decoration-color: var(--ink);
+}
+.prose a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ink) 32%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.prose a:hover {
+  text-decoration-color: var(--ink);
+}
+
+/* Entrances. Content is only ever hidden when the script that shows it has run (html.js).
+   An element that drops below the screen loses "in", so it comes in again on the way back. */
+.js .reveal {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 640ms var(--ease) var(--d, 0ms),
+    transform 640ms var(--ease) var(--d, 0ms);
+}
+.js .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+.js .words .word {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 0.4em, 0);
+  transition:
+    opacity 640ms var(--ease),
+    transform 640ms var(--ease);
+  transition-delay: calc(var(--i) * 45ms + var(--d, 0ms));
+}
+.js .words.in .word {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js .reveal,
+  .js .words .word {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,315 @@
+---
+/** The closed loop, run by the page's own scroll. The section pins, the diagram draws itself one edge at a time, and
+ * the Setpoint square travels to the step the sentence below is about. It is the LoopDiagram house style: square
+ * nodes, 1.5px strokes, flat-cut arrowheads, one signal node. Without the script, or with motion reduced, the
+ * section does not pin: it shows the finished diagram and every sentence. */
+import Words from './Words.astro';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+
+const thesis = 'Most robot models are built to predict the next move. Clove builds models to finish the task.';
+const beats = [
+  'Video comes in from the robot’s cameras.',
+  'The model puts out robot actions in real time.',
+  'It watches what its last move did.',
+  'Goal not met. It corrects and goes round again.',
+  'The loop ends when the task is complete.',
+];
+const nodes = [
+  { key: 'see', name: 'See', caption: 'Video in' },
+  { key: 'act', name: 'Act', caption: 'Actions out' },
+  { key: 'again', name: 'See again', caption: 'Goal met?' },
+  { key: 'finish', name: 'Finish', caption: 'Task complete' },
+] as const;
+type Point = [number, number];
+type Key = (typeof nodes)[number]['key'];
+interface Plan {
+  name: string;
+  box: string;
+  w: number;
+  h: number;
+  at: Record<Key, Point>;
+  /** The four edges, node boundary to node boundary: see to act, act to see again, see again back to see, see again to finish. */
+  edges: Point[][];
+  notes: { x: number; y: number; text: string }[];
+}
+const plans: Plan[] = [
+  {
+    name: 'wide',
+    box: '0 0 720 248',
+    w: 168,
+    h: 56,
+    at: { see: [24, 36], act: [276, 36], again: [276, 156], finish: [528, 156] },
+    edges: [
+      [[192, 64], [276, 64]],
+      [[360, 92], [360, 156]],
+      [[276, 184], [108, 184], [108, 92]],
+      [[444, 184], [528, 184]],
+    ],
+    notes: [
+      { x: 124, y: 174, text: 'No · correct' },
+      { x: 462, y: 174, text: 'Yes' },
+    ],
+  },
+  {
+    name: 'compact',
+    box: '0 0 340 296',
+    w: 148,
+    h: 52,
+    at: { see: [8, 8], act: [184, 8], again: [184, 116], finish: [184, 236] },
+    edges: [
+      [[156, 34], [184, 34]],
+      [[258, 60], [258, 116]],
+      [[184, 142], [82, 142], [82, 60]],
+      [[258, 168], [258, 236]],
+    ],
+    notes: [
+      { x: 82, y: 160, text: 'No · correct' },
+      { x: 270, y: 206, text: 'Yes' },
+    ],
+  },
+];
+const path = (points: Point[]) => points.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ');
+/** A flat-cut arrowhead at the end of an edge, pointing the way its last segment runs. */
+function head(points: Point[]) {
+  const [ax, ay] = points[points.length - 2];
+  const [bx, by] = points[points.length - 1];
+  const ux = Math.sign(bx - ax);
+  const uy = Math.sign(by - ay);
+  const base: Point = [bx - ux * 11, by - uy * 11];
+  return `M${base[0] - uy * 4.5} ${base[1] - ux * 4.5} L${bx} ${by} L${base[0] + uy * 4.5} ${base[1] + ux * 4.5} Z`;
+}
+const alt = 'Closed loop: see, act, see again. If the goal is not met, correct and see again. If it is met, finish.';
+---
+
+<section class="run" data-run data-theme="dark" aria-labelledby={`${id}-title`}>
+  <div class="pin">
+    <div class="figure" data-signal>
+      {
+        plans.map((plan) => (
+          <svg class={plan.name} viewBox={plan.box} role="img" aria-label={alt} data-plan={JSON.stringify({ w: plan.w, h: plan.h, at: plan.at, edges: plan.edges })}>
+            {plan.edges.map((edge) => <path class="edge" d={path(edge)} data-edge />)}
+            {plan.edges.map((edge) => <path class="head" d={head(edge)} data-head />)}
+            {/* ui-smell-ok: design-system LoopDiagram label captions on the nodes and edges */}
+            {plan.notes.map((note, i) => <text class="s" x={note.x} y={note.y} data-note={i}>{note.text.toUpperCase()}</text>)}
+            <rect class="token" x="-6" y="-6" width="12" height="12" data-token />
+            {
+              nodes.map((node) => {
+                const [x, y] = plan.at[node.key];
+                return (
+                  <g class:list={['node', { live: node.key === 'again' }]} data-node={node.key}>
+                    <rect x={x} y={y} width={plan.w} height={plan.h} />
+                    <text class="t" x={x + 14} y={y + plan.h / 2 - 4}>{node.name.toUpperCase()}</text>
+                    <text class="s" x={x + 14} y={y + plan.h / 2 + 14}>{node.caption.toUpperCase()}</text>
+                  </g>
+                );
+              })
+            }
+          </svg>
+        ))
+      }
+    </div>
+    <div class="copy">
+      <div class="beat on" data-beat="0">
+        <h2 id={`${id}-title`} class="statement words" data-manual><Words text={thesis} /></h2>
+        <p class="lede muted">We call them execution models.</p>
+      </div>
+      <ol>
+        {
+          beats.map((text, i) => (
+            <li class="beat" data-beat={i + 1}>
+              <p class="statement words" data-manual>
+                <Words text={text} />
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { setupRun } from '../scripts/run';
+  setupRun();
+</script>
+
+<style>
+  /* Resting state: a plain section with the finished diagram and every sentence. */
+  .run {
+    padding-block: var(--section);
+  }
+  .pin {
+    display: grid;
+    justify-items: center;
+    gap: clamp(32px, 6vh, 72px);
+    padding-inline: var(--pad);
+  }
+  .figure {
+    width: 100%;
+    max-width: 720px;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    margin-inline: auto;
+    overflow: visible;
+  }
+  .compact {
+    display: none;
+    max-width: 340px;
+  }
+  .edge {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+  .head {
+    fill: var(--ink);
+    transition: opacity 160ms var(--ease);
+  }
+  .token {
+    fill: var(--signal);
+    opacity: 0;
+  }
+  .node rect {
+    fill: var(--surface);
+    stroke: var(--ink);
+    stroke-width: 1.5;
+    transition:
+      fill 220ms var(--ease),
+      stroke 220ms var(--ease);
+  }
+  .node.live rect {
+    fill: var(--signal);
+    stroke: var(--signal);
+  }
+  .t {
+    font: 500 12px var(--font-mono);
+    letter-spacing: 0.08em;
+    fill: var(--ink);
+  }
+  .s {
+    font: 500 11px var(--font-mono);
+    letter-spacing: 0.06em;
+    fill: var(--ink-muted);
+    transition: opacity 220ms var(--ease);
+  }
+  .node.live .t,
+  .node.live .s {
+    fill: var(--on-signal);
+  }
+  .copy {
+    width: 100%;
+    max-width: 960px;
+  }
+  .beat[data-beat='0'] .lede {
+    margin-top: var(--space-3);
+  }
+  ol {
+    margin-top: var(--space-5);
+    border-top: 1px solid var(--line);
+  }
+  li {
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--line);
+  }
+  li .statement {
+    font: var(--text-h3);
+    letter-spacing: 0;
+  }
+
+  /* Running: the section is tall, its content pins, and one sentence shows at a time. */
+  .run.live {
+    height: 360vh;
+    height: 360svh;
+    padding-block: 0;
+  }
+  .run.live .pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    align-content: center;
+    padding-top: calc(var(--bar-h) + var(--bar-inset) * 2);
+    padding-bottom: var(--space-4);
+    text-align: center;
+  }
+  .run.live .copy {
+    display: grid;
+    justify-items: center;
+  }
+  .run.live ol {
+    display: contents;
+  }
+  .run.live .beat {
+    grid-area: 1 / 1;
+    align-self: start;
+    /* The headline's own size, so its ch widths measure the headline and not body text. */
+    font-size: clamp(28px, 4vw, 56px);
+    max-width: 22ch;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 220ms var(--ease),
+      visibility 0s 220ms;
+  }
+  .run.live .beat.on {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 320ms var(--ease) 140ms,
+      visibility 0s;
+  }
+  .run.live .statement {
+    font: 600 clamp(28px, 4vw, 56px) / 1.08 var(--font-sans);
+    letter-spacing: -0.022em;
+  }
+  .run.live .beat[data-beat='0'] {
+    max-width: 26ch;
+  }
+  .run.live .beat .lede {
+    font: 400 20px/30px var(--font-sans);
+    letter-spacing: 0;
+  }
+  /* A sentence that is leaving drops its words at once; one that is arriving brings them in after it has gone. */
+  .run.live .words:not(.in) :global(.word) {
+    transition-delay: 0ms;
+    transition-duration: 180ms;
+  }
+  .run.live .words.in :global(.word) {
+    transition-delay: calc(var(--i) * 40ms + 160ms);
+  }
+
+  @media (max-width: 700px) {
+    .wide {
+      display: none;
+    }
+    .compact {
+      display: block;
+    }
+    .run.live .pin {
+      gap: 28px;
+    }
+    .run.live .beat .lede {
+      font-size: 18px;
+      line-height: 28px;
+    }
+  }
+  @media (max-height: 640px) {
+    .run.live .pin {
+      gap: 20px;
+    }
+    .figure {
+      max-width: 560px;
+    }
+    .compact {
+      max-width: 260px;
+    }
+  }
+</style>

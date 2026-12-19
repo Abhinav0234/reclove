@@ -1,0 +1,83 @@
+---
+/** A box that holds the Total Kinematics hidden-line stage. It must sit on an Ink ground: the stage clears to Ink. */
+interface Props {
+  /** The model shown first: a folder under public/models. */
+  model: string;
+  /** What the drawing is, for a reader who cannot see it. */
+  label: string;
+  class?: string;
+}
+const { model, label, class: className = '' } = Astro.props;
+---
+
+<div class:list={['stage', className]} data-stage data-model={model} data-base="/models">
+  <canvas role="img" aria-label={label}></canvas>
+  <p class="status small muted" data-stage-status role="status" hidden></p>
+  {/* ui-smell-ok: design-system label style on the stage's own pause control */}
+  <button type="button" class="label pause" data-stage-pause data-under-bar aria-label="Pause the model’s motion" hidden>Pause</button>
+</div>
+
+<script>
+  import { setupStages } from '../scripts/stage-mount';
+  setupStages();
+</script>
+
+<style>
+  .stage {
+    position: relative;
+    background: #14171a;
+    color: #f5f2ec;
+    overflow: hidden;
+  }
+  /* The floor grid fades out before the edges of the box, so the stage has no frame on the Ink ground. */
+  canvas {
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 600ms var(--ease);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent), linear-gradient(180deg, #000 78%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent), linear-gradient(180deg, #000 78%, transparent);
+    mask-composite: intersect;
+  }
+  .stage.ready canvas {
+    opacity: 1;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .stage.ready canvas {
+      cursor: grab;
+    }
+    .stage.ready canvas:global(.dragging) {
+      cursor: grabbing;
+    }
+  }
+  .status {
+    position: absolute;
+    left: var(--space-3);
+    bottom: var(--space-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .stage.failed canvas {
+    display: none;
+  }
+  .stage.failed .status {
+    position: static;
+    padding: var(--space-4) var(--space-3);
+  }
+  .pause {
+    position: absolute;
+    right: var(--space-3);
+    bottom: var(--space-3);
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1px solid rgb(245 242 236 / 0.5);
+    border-radius: var(--radius-1);
+    transition:
+      background-color 160ms var(--ease),
+      border-color 160ms var(--ease);
+  }
+  .pause:hover {
+    border-color: #f5f2ec;
+    background: rgb(245 242 236 / 0.12);
+  }
+</style>

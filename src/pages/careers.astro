@@ -1,0 +1,128 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import Words from '../components/Words.astro';
+import Arrow from '../components/Arrow.astro';
+import Clip from '../components/Clip.astro';
+import { CONTACT_EMAIL, CONTACT_HREF } from '../config/site';
+
+const areas = [
+  { name: 'Machine learning', text: 'Execution models: video in, robot actions out. Training, evaluation, and the data both depend on.' },
+  { name: 'Robotics', text: 'Controls, teleoperation and simulation. The software that keeps the loop closed on a real robot.' },
+  { name: 'Hardware', text: 'Mechanical, electrical and firmware work on the platforms, with Total Kinematics.' },
+  { name: 'Operations', text: 'Data collection, test runs and everything that keeps robots and people working.' },
+];
+---
+
+<Layout
+  title="Careers · Clove Robotics"
+  description="Clove Robotics is hiring builders across machine learning, robotics, hardware and operations. Everyone is a member of technical staff."
+  og="careers"
+  ogAlt="Careers at Clove Robotics."
+>
+  <PageHead title="Help us close the loop.">
+    <p>Clove Robotics is hiring builders across machine learning, robotics, hardware and operations. Everyone is a member of technical staff.</p>
+  </PageHead>
+
+  <section class="footage" aria-label="Footage">
+    <div class="wrap">
+      <Clip name="bench" class="reveal" />
+      <p class="small muted credit">NASA footage of NASA hardware. It does not show a Clove robot or a Clove workshop.</p>
+    </div>
+  </section>
+
+  <section class="section" id="areas" aria-labelledby="areas-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="areas-title" class="h1 words"><Words text="Where the work is" /></h2>
+        <p class="muted reveal sub">Everyone holds the same title. The work crosses all four areas.</p>
+      </div>
+      <ul class="areas">
+        {
+          areas.map((area, i) => (
+            <li class="reveal" style={`--d:${i * 50}ms`}>
+              <h3 class="h2">{area.name}</h3>
+              <p class="muted">{area.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section raised" id="builders" aria-labelledby="builders-title">
+    <div class="wrap split">
+      <h2 id="builders-title" class="h1 words"><Words text="We hire builders." /></h2>
+      <div class="prose reveal">
+        <p class="lede">Show us something you made and took all the way to done. A model, a robot, a tool, a paper, a repair.</p>
+        <p class="muted">We care about the finished thing more than the title you held while making it. That is also how we measure our robots.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section apply" data-theme="dark" id="apply" aria-labelledby="apply-title">
+    <div class="wrap split">
+      <h2 id="apply-title" class="h1 words"><Words text="Write to us." /></h2>
+      <div class="reveal">
+        <p class="lede">Tell us what you have built and what you want to build next. Send links to the work.</p>
+        <div class="links">
+          <a class="btn btn-solid" href={CONTACT_HREF}>{CONTACT_EMAIL} <Arrow out /></a>
+          <a class="btn btn-quiet" href="/about/">About Clove</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .footage :global(.clip) {
+    --clip-pad: var(--space-4);
+  }
+  .credit {
+    margin-top: var(--space-2);
+  }
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-5);
+    align-items: start;
+  }
+  .split > :last-child {
+    max-width: 60ch;
+  }
+  .sub {
+    margin-top: var(--space-3);
+    max-width: 30ch;
+  }
+  .areas li {
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--line);
+  }
+  .areas li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .areas p {
+    margin-top: var(--space-2);
+    max-width: 52ch;
+  }
+  .prose p + p {
+    margin-top: var(--space-3);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: var(--space-4);
+  }
+  @media (max-width: 900px) {
+    .split {
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+  }
+  @media (max-width: 620px) {
+    .footage :global(.clip) {
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>

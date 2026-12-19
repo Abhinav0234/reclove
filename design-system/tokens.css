@@ -1,0 +1,106 @@
+/* Clove Robotics — generated from tokens.json */
+:root, [data-theme="light"] {
+  --surface: #f5f2ec; /* Page background. Paper in the light theme, Ink in the dark theme. */
+  --surface-raised: #fbfaf7; /* Cards, panels and table headers that sit on surface. Bone in light, Graphite in dark. */
+  --ink: #14171a; /* Primary text and the logo on surface, surface-raised and clove-soft (13:1 or better in both themes). */
+  --ink-muted: #565c62; /* Secondary text, captions and units on surface, surface-raised and clove-soft (5:1 or better in both themes). Slate in light, Fog in dark. */
+  --line: #d8d3c8; /* Hairlines, grid lines and dividers. Never text, never a control border on its own. */
+  --clove: #5a3323; /* The brand colour. Section fields, editorial headings, packaging, the logo on Paper. Text-safe on surface and surface-raised in both themes (6.8:1 or better). Never a status colour. */
+  --clove-soft: #e9ddd3; /* Quiet tinted field behind a callout or a home-product section. Takes ink, ink-muted or clove text. */
+  --on-clove: #f5f2ec; /* Text and the logo on a clove fill (9.7:1 light, 8:1 dark). */
+  --signal: #ff5a1f; /* Signal Orange: the one live element per view, such as the setpoint node in a loop diagram or the active state. Graphics and fills only on Paper (2.8:1, never text there). On Ink it may be text (5.8:1). */
+  --signal-text: #b23a0c; /* Signal as text or a link on surface and surface-raised (5.4:1 light, 7:1 dark). Not on clove-soft in the light theme (4.49:1). */
+  --on-signal: #14171a; /* Text on a signal fill (5.8:1). Never Paper on signal. */
+  --focus-ring: #14171a; /* Keyboard focus: a solid 2px ring at 2px offset, over 13:1 on surface and surface-raised in both themes. */
+}
+[data-theme="dark"] {
+  --surface: #14171a;
+  --surface-raised: #22262a;
+  --ink: #f5f2ec;
+  --ink-muted: #a9aeb3;
+  --line: #3a3f44;
+  --clove: #d7a285;
+  --clove-soft: #3b2a22;
+  --on-clove: #14171a;
+  --signal: #ff5a1f;
+  --signal-text: #ff7a45;
+  --on-signal: #14171a;
+  --focus-ring: #f5f2ec;
+}
+:root {
+  --space-1: 4px; /* Icon to label, hairline offsets. */
+  --space-2: 8px; /* Inside chips; between a label and its value. */
+  --space-3: 16px; /* Default padding and paragraph gap. */
+  --space-4: 24px; /* Card padding and grid gutter. */
+  --space-5: 48px; /* Between sections of a page or slide. */
+  --space-6: 96px; /* Page margins on large formats; hero breathing room. */
+  --radius-0: 0px; /* Diagrams, data tables, image crops, technical documents, colour fields. */
+  --radius-1: 4px; /* Buttons, inputs, tags and cards. */
+  --radius-full: 999px; /* Status pills and anything that echoes the Loop. Never on cards. */
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --text-display: 600 64px/68px var(--font-sans); /* One per page: hero lines and covers. */
+  --text-h1: 600 40px/46px var(--font-sans); /* Page titles. */
+  --text-h2: 600 28px/34px var(--font-sans); /* Section headings. */
+  --text-h3: 500 20px/28px var(--font-sans); /* Subsections and card titles. */
+  --text-body: 400 16px/26px var(--font-sans); /* Running text, 72 characters a line at most. */
+  --text-small: 400 14px/22px var(--font-sans); /* Captions and secondary UI text. */
+  --text-label: 500 12px/16px var(--font-mono); /* Uppercase telemetry labels, annotations, eyebrow labels. */
+  --text-data: 400 14px/20px var(--font-mono); /* Numbers, units, versions and code. Tabular figures; units in ink-muted. */
+}
+.display {
+  font-family: var(--font-sans);
+  font-size: 64px;
+  line-height: 68px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.h1 {
+  font-family: var(--font-sans);
+  font-size: 40px;
+  line-height: 46px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.h2 {
+  font-family: var(--font-sans);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.h3 {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.small {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.data {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}

@@ -1,0 +1,348 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Words from '../components/Words.astro';
+import Arrow from '../components/Arrow.astro';
+import Stage from '../components/Stage.astro';
+import TKLockup from '../components/TKLockup.astro';
+import BodiesDiagram from '../components/BodiesDiagram.astro';
+import { TK } from '../config/site';
+import { platforms } from '../data/totalKinematics';
+
+const out = [
+  { href: TK.site, name: 'totalkinematics.tech', text: 'The Total Kinematics site, with every platform and its numbers.' },
+  { href: TK.research, name: 'Research', text: 'Papers on the platforms and how they were engineered, with their sources.' },
+  { href: TK.github, name: 'GitHub', text: 'Total Kinematics on GitHub.' },
+];
+---
+
+<Layout
+  title="Total Kinematics · Clove Robotics"
+  description="Total Kinematics is the hardware wing of Clove Robotics. It designs and builds the robots: TK1, TK Hand1, TK Glove1 and TK Dog1, all in design and simulation."
+  og="total-kinematics"
+  ogAlt="Total Kinematics, a Clove company."
+  tone="dark"
+>
+  <section class="head" data-theme="dark" aria-labelledby="tk-title">
+    <div class="wrap">
+      <div class="reveal"><TKLockup ground="dark" size={52} wordmark /></div>
+      <h1 id="tk-title" class="display words"><Words text="The body." /></h1>
+      <div class="head-cols">
+        <p class="lede reveal" style="--d:160ms">Total Kinematics is the hardware wing of Clove Robotics. It designs and builds the robots: humanoids, hands and the instruments around them.</p>
+        <p class="muted reveal" style="--d:220ms">Every model and motion on this page is CAD and physics simulation. Physical hardware is not built yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="platforms" id="platforms" data-theme="dark" aria-labelledby="platforms-title">
+    <div class="wrap">
+      <h2 id="platforms-title" class="sr-only">Platforms</h2>
+      <div class="viewer" data-platforms>
+        <div class="tabs" role="tablist" aria-label="Platform" data-signal>
+          {
+            platforms.map((p, i) => (
+              <button type="button" role="tab" id={`tab-${p.id}`} aria-controls={`panel-${p.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-platform={p.id}>
+                <span class="mark" aria-hidden="true" />
+                {p.name}
+              </button>
+            ))
+          }
+        </div>
+        <div class="viewer-grid">
+          <figure class="stage-figure">
+            <Stage model="tk1" label="A hidden-line CAD drawing of the chosen Total Kinematics platform, moving through one loop of simulated motion." />
+            <p class="small muted hint">Drag to turn the model.</p>
+          </figure>
+          <div class="panels">
+            {
+              platforms.map((p, i) => (
+                <article class="panel" role="tabpanel" id={`panel-${p.id}`} aria-labelledby={`tab-${p.id}`} data-panel={p.id} hidden={i !== 0}>
+                  <h3 class="h1">{p.name}</h3>
+                  <p class="lede what">{p.what}</p>
+                  <dl class="facts">
+                    {
+                      p.facts.map((f) => (
+                        <div>
+                          <dt class="small muted">{f.k}</dt>
+                          <dd class="data">{f.v}</dd>
+                        </div>
+                      ))
+                    }
+                  </dl>
+                  {/* ui-smell-ok: design-system label style, captioning what the drawing and its motion are */}
+                  <p class="label muted caption">CAD drawing · {p.motion}</p>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="principle" aria-labelledby="principle-title">
+    <div class="wrap split">
+      <h2 id="principle-title" class="h1 words"><Words text="The robot, its contacts and its environment are one kinematic system." /></h2>
+      <div class="prose reveal">
+        <p class="lede">That is the principle Total Kinematics designs to. A robot is designed together with what it touches and where it works.</p>
+        <p class="muted">Total Kinematics keeps its own name, its own logo and its own site. Clove’s models are the mind. These platforms are the body.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section raised" id="any-body" aria-labelledby="any-body-title">
+    <div class="wrap">
+      <div class="split">
+        <h2 id="any-body-title" class="h1 words"><Words text="One body among several." /></h2>
+        <div class="prose reveal">
+          <p class="lede">Clove’s execution models are designed to run on robots Clove did not build. A Total Kinematics platform is one body among several.</p>
+          <p class="muted">Designing our own robots means we know one body down to the fastener. It does not tie the model to that body.</p>
+        </div>
+      </div>
+      <div class="block reveal">
+        <BodiesDiagram id="tk-bodies" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="more" aria-labelledby="more-title">
+    <div class="wrap split">
+      <h2 id="more-title" class="h1 words"><Words text="More from Total Kinematics" /></h2>
+      <ul class="out reveal">
+        {
+          out.map((item) => (
+            <li>
+              <a href={item.href} rel="noopener">
+                <span class="h3 name">{item.name} <Arrow out /></span>
+                <span class="muted">{item.text}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  // The platform picker: a tab list that swaps the facts panel and tells the stage which model to show.
+  for (const viewer of document.querySelectorAll<HTMLElement>('[data-platforms]')) {
+    const tabs = [...viewer.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...viewer.querySelectorAll<HTMLElement>('[data-panel]')];
+    const stage = viewer.querySelector<HTMLElement>('[data-stage]');
+    const select = (id: string, focus = false) => {
+      for (const tab of tabs) {
+        const on = tab.dataset.platform === id;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        if (on && focus) tab.focus();
+      }
+      for (const panel of panels) panel.hidden = panel.dataset.panel !== id;
+      stage?.dispatchEvent(new CustomEvent('stage:show', { detail: id }));
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab.dataset.platform!));
+      tab.addEventListener('keydown', (event) => {
+        const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[event.key];
+        if (to === undefined) return;
+        event.preventDefault();
+        select(tabs[(to + tabs.length) % tabs.length].dataset.platform!, true);
+      });
+    });
+  }
+</script>
+
+<style>
+  .head {
+    padding-block: calc(var(--header-h) + clamp(56px, 8vw, 112px)) clamp(40px, 5vw, 64px);
+  }
+  .head h1 {
+    margin-top: var(--space-5);
+  }
+  .head-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: var(--space-5);
+    align-items: end;
+    margin-top: var(--space-4);
+  }
+  .head-cols .lede {
+    max-width: 46ch;
+  }
+  .head-cols .muted {
+    max-width: 44ch;
+    padding-left: var(--space-4);
+    border-left: 1px solid var(--line);
+  }
+
+  .platforms {
+    padding-bottom: var(--section);
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-block: 1px solid var(--line);
+  }
+  .tabs button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 0 var(--space-3);
+    font: 500 16px/24px var(--font-sans);
+    color: var(--ink-muted);
+    text-align: left;
+    transition: color 160ms var(--ease);
+  }
+  .tabs button + button {
+    border-left: 1px solid var(--line);
+  }
+  .tabs button:hover,
+  .tabs button[aria-selected='true'] {
+    color: var(--ink);
+  }
+  .tabs button:focus-visible {
+    outline-offset: -2px;
+  }
+  /* The Setpoint square marks the live one, as it does in every loop diagram. */
+  .mark {
+    width: 8px;
+    height: 8px;
+    flex: none;
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--ink-muted);
+  }
+  .tabs button[aria-selected='true'] .mark {
+    background: var(--signal);
+    box-shadow: none;
+  }
+  .viewer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-5);
+    align-items: center;
+    margin-top: var(--space-4);
+  }
+  .stage-figure :global(.stage) {
+    width: 100%;
+    aspect-ratio: 10 / 9;
+    max-height: 640px;
+  }
+  .hint {
+    display: none;
+    margin-top: var(--space-2);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :global(.js) .hint {
+      display: block;
+    }
+  }
+  .what {
+    margin-top: var(--space-3);
+    max-width: 30ch;
+  }
+  .facts {
+    margin-top: var(--space-4);
+    border-top: 1px solid var(--line);
+  }
+  .facts > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-3);
+    padding-block: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .facts dd {
+    font-size: 16px;
+    text-align: right;
+  }
+  .caption {
+    margin-top: var(--space-4);
+  }
+  /* Without the script there is no picker and no stage: every platform's facts are simply listed. */
+  :global(html:not(.js)) .tabs,
+  :global(html:not(.js)) .stage-figure {
+    display: none;
+  }
+  :global(html:not(.js)) .viewer-grid {
+    grid-template-columns: 1fr;
+  }
+  :global(html:not(.js)) .panel[hidden] {
+    display: block;
+  }
+  :global(html:not(.js)) .panel + .panel {
+    margin-top: var(--space-5);
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-5);
+    align-items: start;
+  }
+  .split > :last-child {
+    max-width: 60ch;
+  }
+  .prose p + p {
+    margin-top: var(--space-3);
+  }
+  .block {
+    margin-top: var(--space-5);
+  }
+  .out li {
+    border-top: 1px solid var(--line);
+  }
+  .out li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .out a {
+    display: grid;
+    gap: 2px;
+    padding-block: var(--space-3);
+  }
+  .out .name {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .out a:hover .name {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+
+  @media (max-width: 900px) {
+    .head-cols,
+    .viewer-grid,
+    .split {
+      grid-template-columns: 1fr;
+    }
+    .head-cols {
+      gap: var(--space-3);
+    }
+    .head-cols .muted {
+      padding-left: var(--space-3);
+    }
+    .viewer-grid {
+      gap: var(--space-4);
+    }
+    .split {
+      gap: var(--space-4);
+    }
+    .stage-figure :global(.stage) {
+      aspect-ratio: 1 / 1;
+    }
+  }
+  @media (max-width: 560px) {
+    .tabs button {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 6px;
+      min-height: 64px;
+      padding: 0 10px;
+      font-size: 14px;
+      line-height: 18px;
+    }
+  }
+</style>

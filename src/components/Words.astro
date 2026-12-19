@@ -1,0 +1,11 @@
+---
+/** A display heading split into words, so a parent with the class "words" can bring them in one after another. */
+interface Props {
+  text: string;
+  from?: number;
+}
+const { text, from = 0 } = Astro.props;
+const words = text.split(' ');
+---
+
+{words.map((word, i) => <Fragment>{i > 0 ? ' ' : ''}<span class="word" style={`--i:${from + i}`}>{word}</span></Fragment>)}

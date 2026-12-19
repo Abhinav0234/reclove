@@ -1,0 +1,3 @@
+# TKLockup
+
+The Total Kinematics logo with its endorsement line, and the company signature that pairs it with Clove. Use the endorsed lockup on everything Total Kinematics publishes: its site, papers, robot decals and spec sheets. Place the TK logo file with an `<img>`, then set "a Clove company" beneath it in sentence case, in `ink-muted`, left-aligned with the wordmark and one `space-3` below it. Use the company signature (Clove lockup, a `line` hairline, the TK lockup) only where both wings speak together, such as a pitch deck's last slide or a shared booth. Don't stack the two marks into one, change the endorsement wording, or put the endorsement line above the logo.

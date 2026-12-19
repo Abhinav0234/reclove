@@ -1,0 +1,217 @@
+---
+/** The closed loop in the design-system LoopDiagram style: 1.5px ink strokes, square nodes, flat-cut arrowheads,
+ * label captions and exactly one signal node. Beside it, the four steps in words. Choosing a step moves the signal
+ * node to it: the node under discussion. Drawn twice, wide and tall, so its captions stay at reading size. */
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+
+const steps = [
+  { key: 'see', name: 'See', caption: 'Video in', text: 'Video comes in from the robot’s cameras.' },
+  { key: 'act', name: 'Act', caption: 'Actions out', text: 'The model puts out robot actions in real time.' },
+  { key: 'again', name: 'See again', caption: 'Goal met?', text: 'The model watches what its last move did. If the goal is not met, it corrects and goes round again.' },
+  { key: 'finish', name: 'Finish', caption: 'Task complete', text: 'The loop ends when the task is complete, and not before.' },
+] as const;
+const live = 'again';
+
+const W = 168;
+const H = 56;
+const wide = {
+  box: '0 0 720 256',
+  at: { see: [24, 40], act: [276, 40], again: [276, 160], finish: [528, 160] } as Record<string, number[]>,
+  edges: ['M192 68 H272', 'M360 96 V156', 'M276 188 H108 V100', 'M444 188 H524'],
+  notes: [
+    { x: 124, y: 178, text: 'No · correct' },
+    { x: 462, y: 178, text: 'Yes' },
+  ],
+};
+const tall = {
+  box: '0 0 340 428',
+  at: { see: [136, 16], act: [136, 126], again: [136, 236], finish: [136, 356] } as Record<string, number[]>,
+  edges: ['M220 72 V122', 'M220 182 V232', 'M136 264 H56 V44 H132', 'M220 292 V352'],
+  notes: [
+    { x: 16, y: 288, text: 'No · correct' },
+    { x: 232, y: 328, text: 'Yes' },
+  ],
+};
+const alt = 'Closed loop: see, act, see again. If the goal is not met, correct and see again. If it is met, finish.';
+---
+
+<div class="loop" data-loop>
+  <div class="figure" data-signal>
+    {
+      [
+        { name: 'wide', d: wide },
+        { name: 'tall', d: tall },
+      ].map(({ name, d }) => (
+        <svg class={name} viewBox={d.box} role="img" aria-label={alt}>
+          <defs>
+            <marker id={`${id}-${name}-head`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+              <path class="head" d="M0 1 L10 5 L0 9 Z" />
+            </marker>
+          </defs>
+          {d.edges.map((edge) => <path class="edge" d={edge} marker-end={`url(#${id}-${name}-head)`} />)}
+          {/* ui-smell-ok: design-system LoopDiagram label captions on the nodes and edges */}
+          {d.notes.map((note) => <text class="s" x={note.x} y={note.y}>{note.text.toUpperCase()}</text>)}
+          {
+            steps.map((step) => {
+              const [x, y] = d.at[step.key];
+              return (
+                <g class:list={['node', { live: step.key === live }]} data-node={step.key}>
+                  <rect x={x} y={y} width={W} height={H} />
+                  <text class="t" x={x + 16} y={y + 24}>{step.name.toUpperCase()}</text>
+                  <text class="s" x={x + 16} y={y + 42}>{step.caption.toUpperCase()}</text>
+                </g>
+              );
+            })
+          }
+        </svg>
+      ))
+    }
+  </div>
+  <ol class="steps">
+    {
+      steps.map((step, i) => (
+        <li>
+          <button type="button" data-step={step.key} aria-pressed={step.key === live ? 'true' : 'false'}>
+            <span class="data n">{i + 1}</span>
+            <span class="words-col">
+              <span class="h3 name">{step.name}</span>
+              <span class="text">{step.text}</span>
+            </span>
+          </button>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<script>
+  for (const loop of document.querySelectorAll<HTMLElement>('[data-loop]')) {
+    const buttons = [...loop.querySelectorAll<HTMLButtonElement>('[data-step]')];
+    const nodes = [...loop.querySelectorAll<SVGGElement>('[data-node]')];
+    const choose = (key: string) => {
+      for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.step === key));
+      for (const node of nodes) node.classList.toggle('live', node.dataset.node === key);
+    };
+    for (const button of buttons) {
+      button.addEventListener('click', () => choose(button.dataset.step!));
+      button.addEventListener('pointerenter', (event) => event.pointerType === 'mouse' && choose(button.dataset.step!));
+      button.addEventListener('focus', () => button.matches(':focus-visible') && choose(button.dataset.step!));
+    }
+  }
+</script>
+
+<style>
+  .loop {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-5);
+    align-items: center;
+  }
+  /* The panel carries the quiet 24px grid that may sit behind technical content. */
+  .figure {
+    padding: var(--space-5) var(--space-4);
+    border: 1px solid var(--line);
+    background-color: var(--surface-raised);
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: -1px -1px;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    margin-inline: auto;
+  }
+  .wide {
+    max-width: 720px;
+  }
+  .tall {
+    display: none;
+    max-width: 340px;
+  }
+  .edge {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+  .head {
+    fill: var(--ink);
+  }
+  .node rect {
+    fill: var(--surface-raised);
+    stroke: var(--ink);
+    stroke-width: 1.5;
+    transition:
+      fill 200ms var(--ease),
+      stroke 200ms var(--ease);
+  }
+  .node.live rect {
+    fill: var(--signal);
+    stroke: var(--signal);
+  }
+  .t {
+    font: 500 12px var(--font-mono);
+    letter-spacing: 0.08em;
+    fill: var(--ink);
+  }
+  .s {
+    font: 500 11px var(--font-mono);
+    letter-spacing: 0.06em;
+    fill: var(--ink-muted);
+  }
+  .node.live .t,
+  .node.live .s {
+    fill: var(--on-signal);
+  }
+
+  .steps li + li {
+    border-top: 1px solid var(--line);
+  }
+  .steps button {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    width: 100%;
+    padding: var(--space-3) 0;
+    text-align: left;
+    color: var(--ink-muted);
+    transition: color 200ms var(--ease);
+  }
+  .steps button[aria-pressed='true'] {
+    color: var(--ink);
+  }
+  .n {
+    padding-top: 4px;
+  }
+  .words-col {
+    display: grid;
+    gap: 2px;
+  }
+  .name {
+    color: var(--ink);
+  }
+  .steps button[aria-pressed='false'] .name {
+    color: var(--ink-muted);
+  }
+
+  @media (max-width: 1000px) {
+    .loop {
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+  }
+  @media (max-width: 700px) {
+    .figure {
+      padding: var(--space-4) var(--space-3);
+    }
+    .wide {
+      display: none;
+    }
+    .tall {
+      display: block;
+    }
+  }
+</style>

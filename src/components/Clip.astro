@@ -1,0 +1,112 @@
+---
+import { CLIPS, type ClipName } from '../config/site';
+
+interface Props {
+  name: ClipName;
+  /** Fill the parent, as a ground behind other content. */
+  fill?: boolean;
+  /** The clip a page opens on: its still loads first and fades up from the Ink ground. */
+  lead?: boolean;
+  class?: string;
+}
+const { name, fill = false, lead = false, class: className = '' } = Astro.props;
+const clip = CLIPS[name];
+---
+
+<figure class:list={['clip', { fill, lead }, className]} data-clip data-theme="dark">
+  {/* The still is its own layer, so the footage can fade in over it once a frame has drawn. */}
+  <img class="still" src={`/media/${name}.webp`} alt="" width="1280" height="720" loading={lead ? 'eager' : 'lazy'} fetchpriority={lead ? 'high' : undefined} decoding="async" />
+  <video muted loop playsinline preload="none" poster={`/media/${name}.webp`} aria-label={clip.alt} width="1280" height="720">
+    <source src={`/media/${name}.av1.mp4`} type='video/mp4; codecs="av01.0.05M.08"' />
+    <source src={`/media/${name}.mp4`} type="video/mp4" />
+  </video>
+  <div class="bar">
+    {/* ui-smell-ok: design-system label style, captioning what the footage is, whose it is and its speed */}
+    <figcaption class="label" data-under-bar>{clip.caption}</figcaption>
+    {/* ui-smell-ok: design-system label style on the clip's own pause control */}
+    <button type="button" class="label toggle" data-clip-toggle data-under-bar hidden>Pause</button>
+  </div>
+</figure>
+
+<style>
+  .clip {
+    position: relative;
+    overflow: hidden;
+    background: #14171a;
+    color: #f5f2ec;
+  }
+  .clip.fill {
+    position: absolute;
+    inset: 0;
+  }
+  .clip:not(.fill) {
+    aspect-ratio: 16 / 9;
+  }
+  .still,
+  video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    /* The source frames carry a pixel or two of edge noise from the downlink. */
+    transform: scale(1.02);
+  }
+  video {
+    opacity: 0;
+    transition: opacity 800ms var(--ease);
+  }
+  .clip.started video {
+    opacity: 1;
+  }
+  :global(.js) .clip.lead .still {
+    opacity: 0;
+    transform: scale(1.06);
+    transition:
+      opacity 900ms var(--ease),
+      transform 1600ms var(--ease);
+  }
+  :global(.js) .clip.lead.lit .still {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  .bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-5) var(--clip-pad, var(--space-3)) var(--space-3);
+    background: linear-gradient(to top, rgb(20 23 26 / 0.72), rgb(20 23 26 / 0));
+    pointer-events: none;
+  }
+  figcaption {
+    max-width: 72ch;
+  }
+  .toggle {
+    flex: none;
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1px solid rgb(245 242 236 / 0.5);
+    border-radius: var(--radius-1);
+    pointer-events: auto;
+    transition:
+      background-color 160ms var(--ease),
+      border-color 160ms var(--ease);
+  }
+  .toggle:hover {
+    border-color: #f5f2ec;
+    background: rgb(245 242 236 / 0.12);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .clip.lead .still {
+      opacity: 1;
+      transform: scale(1.02);
+    }
+  }
+</style>

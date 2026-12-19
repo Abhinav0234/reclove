@@ -1,0 +1,52 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clove Robotics</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--surface); color:var(--ink); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .clove { fill:var(--clove); }
+  .tint { fill:var(--clove-soft); }
+  .deep { fill:var(--ink); }
+  .live { fill:var(--signal); }
+  .cut { fill:var(--surface); }
+  .blk { rx:var(--radius-0); }
+  .words { position:absolute; left:var(--space-5); bottom:var(--space-4); max-width:440px; }
+  .name { margin:0; font-size:88px; line-height:.95; font-weight:600; letter-spacing:-.02em; color:var(--ink); }
+  .tag { margin:var(--space-2) 0 0 2px; font-size:14px; line-height:20px; color:var(--ink-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      clove 192×240 bled off the top (the brand colour, largest) · clove-soft 192×48 bled off the bottom (the tint) · ink 264×264 bled off right and bottom (the deep ground) · signal 64×64 once, the setpoint square — about 40% of 960×288
+  arrangement one tall clove slab with a tint strip under it, and a deep block offset down-right that carries the mark's geometry
+  pattern     a literal motif: the Setpoint ring scaled 4×, cut out of the ink block in surface and clipped by it, its square in signal, from the brand book's "the ring as a crop"
+  scales      sides in space-4/space-6 multiples (24, 48, 64, 192, 264); gutters space-3 (16) and space-4 (24); corners radius-0, the system is square
+-->
+<defs><clipPath id="deepclip"><rect x="240" y="48" width="264" height="264"/></clipPath></defs>
+<rect class="clove blk" x="24" y="-8" width="192" height="240"/>
+<rect class="tint blk" x="24" y="248" width="192" height="48"/>
+<rect class="deep blk" x="240" y="48" width="264" height="264"/>
+<g clip-path="url(#deepclip)">
+<g transform="translate(148 58) scale(4)">
+<path class="cut" d="M86.64 37.65A40 40 0 1 1 67.39 13.02L59.64 27.01A24 24 0 1 0 71.18 41.79Z"/>
+<rect class="live blk" x="65.22" y="20.3" width="16" height="16"/>
+</g>
+</g>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Clove<br>Robotics</h1>
+<p class="tag">See. Act. Finish.</p>
+</div>
+</div>
+</body>
+</html>
