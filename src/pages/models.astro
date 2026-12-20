@@ -8,36 +8,35 @@ import LoopDiagram from '../components/LoopDiagram.astro';
 const measures = [
   {
     name: 'Completion',
-    ask: 'Did the task get finished?',
-    text: 'A run counts only when the whole task is done. We will report successes over trials, with the percentage.',
+    ask: 'Did the robot finish the task?',
+    text: 'Report completed tasks as a fraction of all trials and as a percentage.',
   },
   {
     name: 'Recoveries',
-    ask: 'When something went wrong, did the robot correct it?',
-    text: 'A grasp slips. An object moves. We count each recovery and report it with the run it happened in.',
+    ask: 'Did the robot recover?',
+    text: 'Count successful corrections in each run, including regrasping a dropped object.',
   },
   {
     name: 'Long horizons',
-    ask: 'How long does the loop stay closed?',
-    text: 'Real tasks have many steps. We will report how long a robot works without a person stepping in.',
+    ask: 'When did a person step in?',
+    text: 'Measure how long the robot works between human interventions.',
   },
 ];
 const status = [
   { k: 'Stage', v: 'Research' },
-  { k: 'Results published', v: 'None yet' },
-  { k: 'Footage', v: '1x speed, uncut' },
+  { k: 'Input', v: 'Camera video' },
+  { k: 'Output', v: 'Robot actions' },
 ];
-const intents = ['We measure robots by what they finish.', 'Built to run on robots we did not make.', 'Everything we show runs at 1x speed.'];
 ---
 
 <Layout
   title="Execution models · Clove Robotics"
-  description="An execution model takes in video and puts out robot actions in a closed loop, until the task is finished. How the loop works, what Clove measures, and where the research stands."
+  description="Clove Robotics studies closed-loop control for robots, focusing on task completion, error recovery and time between human interventions."
   og="models"
   ogAlt="Execution models. Clove Robotics."
 >
   <PageHead title="Execution models">
-    <p>An execution model takes in video and puts out robot actions in real time. Then it looks at what happened and acts again, until the task is finished.</p>
+    <p>We design execution models to guide a robot through an entire task, using live video to adjust each movement.</p>
   </PageHead>
 
   <section class="status-band" aria-label="Status">
@@ -57,26 +56,24 @@ const intents = ['We measure robots by what they finish.', 'Built to run on robo
 
   <section class="section" id="what" aria-labelledby="what-title">
     <div class="wrap split">
-      <h2 id="what-title" class="h1 words"><Words text="Built to finish the task." /></h2>
+      <h2 id="what-title" class="h1 words"><Words text="Recovery during a task" /></h2>
       <div class="prose reveal">
-        <p class="lede">Most robot models are built to predict the next move. Clove Robotics builds models to finish the task. We call them execution models.</p>
-        <p class="muted">It watches what its last move did, then picks the next. That closed loop lets a robot recover from a slip and finish the work.</p>
-        <p class="muted">One model family, designed for any maker’s robots, at home and in space.</p>
+        <p class="lede">Imagine a gripper lifting a cup. If the cup starts to slip, the robot needs to adjust its grip before it can continue.</p>
+        <p class="muted">We study how a model can use changes in the camera view to detect that slip and choose a corrective action in real time.</p>
       </div>
     </div>
   </section>
 
   <section class="section architecture" id="architecture" aria-labelledby="architecture-title">
     <div class="wrap split">
-      <h2 id="architecture-title" class="h1 words"><Words text="The architecture: CLoVE" /></h2>
+      <h2 id="architecture-title" class="h1 words"><Words text="Model architecture" /></h2>
       <div class="prose reveal">
-        <p class="lede">Clove’s execution models are built on one architecture. We call it CLoVE: Closed Loop Vision Execution.</p>
+        <p class="lede">CLoVE (Closed Loop Vision Execution) connects perception and control in a single feedback loop.</p>
         <dl class="acronym">
-          <div><dt>Closed loop</dt><dd>The model never acts blind. Each action is followed by a check of what it did.</dd></div>
-          <div><dt>Vision</dt><dd>It works from what the robot’s cameras see, before and after every move.</dd></div>
-          <div><dt>Execution</dt><dd>It keeps going until the task is finished, not until a plan runs out.</dd></div>
+          <div><dt>Closed loop</dt><dd>Compare the outcome of each action with the goal.</dd></div>
+          <div><dt>Vision</dt><dd>Use camera frames to track changes in the scene.</dd></div>
+          <div><dt>Execution</dt><dd>Select the next action or stop when the task is complete.</dd></div>
         </dl>
-        <p class="muted">We will publish papers on CLoVE soon.</p>
       </div>
     </div>
   </section>
@@ -85,7 +82,7 @@ const intents = ['We measure robots by what they finish.', 'Built to run on robo
     <div class="wrap">
       <div class="split">
         <h2 id="loop-title" class="h1 words"><Words text="How the loop works" /></h2>
-        <p class="lede reveal">Four steps. The loop repeats until the goal is met.</p>
+        <p class="lede reveal">Select a step to locate it in the feedback loop.</p>
       </div>
       <div class="block reveal">
         <LoopDiagram id="models-loop" />
@@ -96,8 +93,8 @@ const intents = ['We measure robots by what they finish.', 'Built to run on robo
   <section class="section" id="measures" aria-labelledby="measures-title">
     <div class="wrap">
       <div class="split">
-        <h2 id="measures-title" class="h1 words"><Words text="What Clove measures" /></h2>
-        <p class="lede reveal">Three questions, each about the finished task.</p>
+        <h2 id="measures-title" class="h1 words"><Words text="Evaluation criteria" /></h2>
+        <p class="lede reveal">Our evaluation plan covers the full run, from the first movement to the final state.</p>
       </div>
       <ol class="measures">
         {
@@ -110,25 +107,15 @@ const intents = ['We measure robots by what they finish.', 'Built to run on robo
           ))
         }
       </ol>
-      <p class="conditions reveal">Every number will carry its conditions: which robot, how many trials, what counted as success. If there is no room for the conditions, there is no room for the number.</p>
     </div>
   </section>
 
-  <section class="section intents" data-theme="dark" aria-label="What we intend">
-    <div class="wrap">
-      <p class="small muted reveal">Until results exist, we say what we intend.</p>
-      <ul>
-        {intents.map((line, i) => <li class="h1 reveal" style={`--d:${i * 80}ms`}>{line}</li>)}
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" id="status" aria-labelledby="status-title">
+  <section class="section" data-theme="dark" id="status" aria-labelledby="status-title">
     <div class="wrap split">
-      <h2 id="status-title" class="h1 words"><Words text="Research stage. No results yet." /></h2>
+      <h2 id="status-title" class="h1 words"><Words text="Reporting trials" /></h2>
       <div class="prose reveal">
-        <p class="lede">We have not published a result, a benchmark or a run.</p>
-        <p class="muted">When we do, it will be uncut video at 1x speed, with stated conditions and failures included.</p>
+        <p class="lede">For each result, we’ll identify the robot, the number of trials and the criteria for success.</p>
+        <p class="muted">We’ll show uncut runs at 1x speed, including failed attempts.</p>
         <div class="links">
           <a class="btn btn-solid" href="/total-kinematics/">Total Kinematics <Arrow /></a>
           <a class="btn btn-quiet" href="/about/">About Clove</a>
@@ -188,22 +175,6 @@ const intents = ['We measure robots by what they finish.', 'Built to run on robo
   .ask {
     margin: var(--space-2) 0 var(--space-3);
   }
-  .conditions {
-    max-width: 60ch;
-    margin-top: var(--space-5);
-    padding: var(--space-4);
-    background: var(--clove-soft);
-  }
-  .intents ul {
-    margin-top: var(--space-4);
-  }
-  .intents li {
-    padding-block: var(--space-4);
-    border-top: 1px solid var(--line);
-  }
-  .intents li:last-child {
-    border-bottom: 1px solid var(--line);
-  }
   @media (max-width: 900px) {
     .split,
     .measures {
@@ -242,9 +213,6 @@ const intents = ['We measure robots by what they finish.', 'Built to run on robo
     gap: var(--space-3);
     padding-block: var(--space-3);
     border-bottom: 1px solid var(--line);
-  }
-  .acronym + p {
-    margin-top: var(--space-4);
   }
   .acronym dd {
     margin: 0;

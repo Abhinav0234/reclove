@@ -15,12 +15,13 @@
 :root {
   --pad: clamp(20px, 4vw, 48px);
   --wrap: 1200px;
+  --gutter: max(4vw, 20px, (100vw - 1680px) / 2);
   --announce-h: 40px;
   --header-h: 76px;
   --bar-h: 56px;
   --bar-inset: 16px;
   --bar-radius: 16px;
-  --section: clamp(88px, 11vw, 168px);
+  --section: clamp(68px, 8vw, 128px);
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-out: cubic-bezier(0.2, 0.6, 0.2, 1);
   color-scheme: light;
@@ -115,24 +116,19 @@ button {
 
 /* Type: the token styles, with the two largest stepping down on narrow screens. */
 .display {
-  font: var(--text-display);
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-/* Two steps above the token scale, for the home hero line and for the one large sentence a section opens on. */
-.hero-title {
-  font: 600 clamp(44px, 6.6vw, 96px) / 1 var(--font-sans);
-  letter-spacing: -0.03em;
+  font: 500 clamp(54px, 6vw, 88px)/1.02 var(--font-sans);
+  letter-spacing: -0.05em;
   text-wrap: balance;
 }
 .statement {
-  font: 600 clamp(30px, 4.2vw, 60px) / 1.08 var(--font-sans);
-  letter-spacing: -0.022em;
+  font: 500 clamp(36px, 4.4vw, 68px) / 1.04 var(--font-sans);
+  letter-spacing: -0.042em;
   text-wrap: balance;
 }
 .h1 {
   font: var(--text-h1);
-  letter-spacing: -0.015em;
+  font-weight: 500;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 .h2 {
@@ -192,8 +188,8 @@ p {
 }
 @media (max-width: 480px) {
   .display {
-    font-size: 38px;
-    line-height: 42px;
+    font-size: clamp(38px, 11vw, 50px);
+    line-height: 1.04;
   }
 }
 
@@ -242,6 +238,12 @@ main {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(#run:target) {
+    scroll-behavior: smooth;
+  }
 }
 
 /* Buttons and links */

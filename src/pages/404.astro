@@ -5,13 +5,13 @@ import RingCrop from '../components/RingCrop.astro';
 import { NAV } from '../config/site';
 ---
 
-<Layout title="Page not found · Clove Robotics" description="This page is not on cloverobots.com." og="home" ogAlt="Clove Robotics." noindex>
+<Layout title="Page not found · Clove Robotics" description="Find Clove Robotics research, hardware, companies and careers." og="home" ogAlt="Clove Robotics." noindex>
   <section class="lost" aria-labelledby="lost-title">
     <RingCrop class="ring" ring="#5a3323" square="#5a3323" />
     <div class="wrap">
       <p class="data muted">404</p>
-      <h1 id="lost-title" class="display">This page is not here.</h1>
-      <p class="lede muted">The address may be old, or it may never have existed. These pages do.</p>
+      <h1 id="lost-title" class="display">Page not found.</h1>
+      <p class="lede muted">Explore Clove Robotics.</p>
       <ul class="ways">
         <li><a class="btn btn-solid" href="/">Home <Arrow /></a></li>
         {NAV.map((item) => <li><a class="btn btn-quiet" href={item.href}>{item.label}</a></li>)}

@@ -68,7 +68,7 @@ await check('a path without its trailing slash redirects to the page', async () 
 await check('a missing page gets the 404 page with status 404', async () => {
   const response = await fetch(base + '/no-such-page/');
   const html = await response.text();
-  return response.status === 404 && html.includes('This page is not here.') ? null : `status ${response.status}`;
+  return response.status === 404 && html.includes('Page not found.') ? null : `status ${response.status}`;
 });
 
 await check('title bar: clear and full width at the top, a floating glass bar once scrolled', async () => {
@@ -82,8 +82,7 @@ await check('title bar: clear and full width at the top, a floating glass bar on
     });
   const top = await read();
   if (top.width !== 1440 || top.radius !== '0px' || top.blur !== 'none') return `at the top: ${JSON.stringify(top)}`;
-  // The hero footage is inset: at the top the bar sits on the paper margin above it, so it takes the light tone.
-  if (top.tone !== 'light') return 'above the inset hero the bar should take the light tone';
+  if (top.tone !== 'dark') return 'the clear bar should take the dark tone over the inset film';
   await page.evaluate(() => window.scrollTo(0, 400));
   await page.waitForTimeout(900);
   const pill = await read();
@@ -159,6 +158,37 @@ await check('footage plays muted while on screen, pauses off screen, and its con
   const off = await video();
   await page.close();
   return off.paused ? null : 'still playing off screen';
+});
+
+await check('hero film: the four scenes can be selected while paused and playback loops to the first', async () => {
+  const page = await open('/', { viewport: phone, reducedMotion: 'reduce' });
+  try {
+    const shots = page.locator('.hero [data-shot]');
+    if (await shots.count() !== 4) return 'missing scenes';
+    for (const i of [1, 2, 3]) {
+      await shots.nth(i).click();
+      await page.waitForFunction((index) => {
+        const video = document.querySelector('.hero video');
+        const active = document.querySelector('.hero [data-shot][aria-current="true"]');
+        return video.readyState >= 2 && !video.seeking && video.currentTime === index * 6
+          && active === document.querySelectorAll('.hero [data-shot]')[index]
+          && active.dataset.shot === document.querySelector('[data-scene-name]').textContent;
+      }, i, { timeout: 12000 });
+      if (!(await page.locator('.hero video').evaluate((v) => v.paused))) return 'selection started playback';
+    }
+    const src = await page.locator('.hero video').evaluate((v) => {
+      v.currentTime = v.duration - 1;
+      return v.currentSrc;
+    });
+    if (!src.includes('flight-portrait')) return 'expected phone cut';
+    await page.click('.hero [data-clip-toggle]');
+    await page.waitForFunction(() => {
+      const video = document.querySelector('.hero video');
+      return !video.paused && video.currentTime > 0 && video.currentTime < 5 && document.querySelector('.hero [data-shot]').getAttribute('aria-current') === 'true';
+    }, null, { timeout: 12000 });
+  } finally {
+    await page.close();
+  }
 });
 
 await check('reduced motion: footage holds on its poster, headings are shown, the stage holds still', async () => {

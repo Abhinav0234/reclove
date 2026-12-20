@@ -10,10 +10,10 @@ const { tone = 'light' } = Astro.props;
 const here = Astro.url.pathname;
 ---
 
-<header class="masthead" data-masthead>
+<header class:list={['masthead', { landing: here === '/' }]} data-masthead>
   <div class="masthead-bar" data-bar data-theme={tone}>
     <a class="brand" href="/" aria-label="Clove Robotics home">
-      <!-- The mark is under 24px here, where the brand book sets the one-colour lockup. -->
+      <!-- The one-colour lockup stays legible at the floating bar’s compact size. -->
       <img class="logo on-light" src="/brand/clove/clove-lockup-ink-mono.svg" alt="" width="92" height="28" />
       <img class="logo on-dark" src="/brand/clove/clove-lockup-paper-mono.svg" alt="" width="92" height="28" />
     </a>
@@ -66,7 +66,7 @@ const here = Astro.url.pathname;
     max-width: 100%;
     height: var(--header-h);
     margin-top: 0;
-    padding-inline: max(var(--pad), calc((100% - var(--wrap)) / 2));
+    padding-inline: var(--gutter);
     border: 1px solid var(--glass-line);
     border-radius: 0;
     background: linear-gradient(180deg, var(--glass-a), var(--glass-b));
@@ -87,6 +87,35 @@ const here = Astro.url.pathname;
   /* The bar's own data-theme only re-points its tokens; it has no ground until it floats. */
   .masthead-bar[data-theme] {
     background: linear-gradient(180deg, var(--glass-a), var(--glass-b));
+  }
+  .landing:not(.scrolled, .menu-open) .masthead-bar {
+    margin-top: var(--bar-inset);
+  }
+  @media (min-width: 861px) {
+    .landing .nav {
+      position: absolute;
+      inset-inline: 0;
+      justify-content: center;
+      gap: clamp(4px, 3vw - 16px, 30px);
+      pointer-events: none;
+      transition: gap var(--bar-motion);
+    }
+    .landing .nav a {
+      white-space: nowrap;
+      pointer-events: auto;
+    }
+    .landing .nav > .nav-cta {
+      position: absolute;
+      right: var(--gutter);
+      margin: 0;
+      transition: right var(--bar-motion), background-color 160ms var(--ease);
+    }
+    .landing.scrolled .nav-cta {
+      right: 10px;
+    }
+    .landing.scrolled .nav {
+      gap: 8px;
+    }
   }
   .masthead.scrolled .masthead-bar,
   .masthead.menu-open .masthead-bar {
@@ -143,7 +172,12 @@ const here = Astro.url.pathname;
   }
   .logo {
     width: auto;
-    height: 28px;
+    height: 40px;
+    transition: height var(--bar-motion);
+  }
+  .scrolled .logo,
+  .menu-open .logo {
+    height: 30px;
   }
   [data-theme='dark'] > .brand .on-light,
   [data-theme='light'] > .brand .on-dark {
@@ -153,13 +187,13 @@ const here = Astro.url.pathname;
   .nav {
     display: flex;
     align-items: center;
-    gap: 2px;
-    font: 500 14px/20px var(--font-sans);
+    gap: clamp(2px, 1vw, 20px);
+    font: 500 clamp(15px, 1.1vw, 17px)/20px var(--font-sans);
   }
   .nav > a {
     padding: 8px 12px;
     border-radius: var(--radius-1);
-    color: color-mix(in srgb, var(--ink) 74%, transparent);
+    color: color-mix(in srgb, var(--ink) 92%, transparent);
     transition: color 160ms var(--ease);
   }
   .nav > a:hover,
@@ -177,7 +211,7 @@ const here = Astro.url.pathname;
     gap: 6px;
     margin-left: 10px;
     padding: 8px 14px 8px 16px;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-1);
     background: var(--ink);
     color: var(--surface);
     transition: background-color 160ms var(--ease);
@@ -200,6 +234,9 @@ const here = Astro.url.pathname;
     .masthead.scrolled .masthead-bar,
     .masthead.menu-open .masthead-bar {
       padding-inline: 16px 4px;
+    }
+    .logo {
+      height: 34px;
     }
     .menu-toggle {
       display: grid;

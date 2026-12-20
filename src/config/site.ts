@@ -2,8 +2,8 @@
 
 export const SITE_NAME = 'Clove Robotics';
 export const TAGLINE = 'Vision. Action. Execution.';
-export const DESCRIPTOR = 'Clove builds execution models and the robots that run them, for the home and for space.';
-export const SHORT_FORM = 'Closed-loop execution models for any robot.';
+export const DESCRIPTOR = 'Clove Robotics develops execution models and robots for the home and space.';
+export const SHORT_FORM = 'Closed-loop control for robotics.';
 
 /** Every contact link and every printed address on the site reads this. */
 export const CONTACT_EMAIL = 'hello@cloverobots.com';
@@ -21,7 +21,7 @@ export const NAV = [
 export const ANNOUNCE = {
   text: 'Total Kinematics, Wiresharks and banû are joining Clove.',
   /** The same news, short enough for a phone's width. */
-  short: 'Three companies are joining Clove.',
+  short: 'Three companies join Clove.',
   link: 'Companies',
   href: '/companies/',
 } as const;
@@ -32,14 +32,14 @@ export const COMPANIES = [
   {
     id: 'total-kinematics',
     name: 'Total Kinematics',
-    what: 'Clove’s hardware wing. It designs and builds the robots.',
+    what: 'Robot design, from tendon-driven hands to humanoids.',
     href: 'https://totalkinematics.tech',
     site: 'totalkinematics.tech',
   },
   {
     id: 'wiresharks',
     name: 'Wiresharks',
-    what: 'Clove’s security wing. It builds Raptor, an autonomous security agent, and Talon-1, the model behind it.',
+    what: 'Raptor, an autonomous security agent, and its underlying model, Talon-1.',
     href: 'https://wiresharks.tech',
     site: 'wiresharks.tech',
   },
@@ -60,19 +60,24 @@ export const TK = {
 
 /** The brand book's five principles, in its order and its words. */
 export const PRINCIPLES = [
-  { name: 'Finish.', text: 'A task counts when it is complete. What Clove claims, measures and shows is about completion.' },
-  { name: 'Close the loop.', text: 'Look, act, look again. In the model, in engineering, and in how the company corrects itself in public.' },
+  { name: 'Finish.', text: 'Define success for the whole task before the first trial.' },
+  { name: 'Close the loop.', text: 'Check the outcome of each action and use it to guide the next.' },
   { name: 'Physics first.', text: 'The same laws hold in a kitchen and in orbit.' },
-  { name: 'Any body.', text: 'The model is not tied to one robot.' },
+  { name: 'Any body.', text: 'Design for transfer across robots and manufacturers.' },
   { name: 'Show the run.', text: 'Uncut video at 1x speed, stated conditions, real numbers, failures included.' },
 ] as const;
 
 /** NASA footage in public/media, with the caption each clip carries. See public/media/CREDITS.md. */
 export const CLIPS = {
+  flight: {
+    caption: 'Earth from orbit',
+    alt: 'NASA montage of Earth, the Canadarm2 robotic arm, an ISS spacewalk and dawn over Earth.',
+    scenes: ['Earth from orbit', 'Canadarm2', 'ISS spacewalk · EVA 69', 'Orbital dawn'],
+  },
   orbit: { caption: 'Cygnus NG-11 approaching the ISS · NASA · 1x', alt: 'A Cygnus cargo spacecraft holds position above the Earth as it approaches the International Space Station.' },
   grasp: { caption: 'Canadarm2 reaching for Cygnus NG-11 · NASA · 1x', alt: 'The station’s robotic arm, Canadarm2, reaches toward a Cygnus cargo spacecraft above clouds.' },
-  bench: { caption: 'Astrobee hardware on the bench, NASA Ames · NASA · 1x', alt: 'Gloved hands work on an Astrobee free-flying robot, opened on a lab bench.' },
-  build: { caption: 'Astrobee assembly on a fixture, NASA Ames · NASA · 1x', alt: 'An Astrobee robot stands on a turntable fixture while a technician reaches for a tool.' },
+  bench: { caption: 'Astrobee hardware at Ames · NASA · 1x', alt: 'Gloved hands work on an Astrobee free-flying robot, opened on a lab bench.' },
+  build: { caption: 'Astrobee assembly at Ames · NASA · 1x', alt: 'An Astrobee robot stands on a turntable fixture while a technician reaches for a tool.' },
 } as const;
 
 export type ClipName = keyof typeof CLIPS;

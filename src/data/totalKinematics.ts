@@ -1,4 +1,4 @@
-// The Total Kinematics platforms. Every `what` and every fact is copied word for word from totalkinematics.tech
+// The Total Kinematics platforms. Platform descriptions and specifications are adapted from totalkinematics.tech
 // (src/data/site.ts), which takes each number from the repository that owns it. All models and motions shown are CAD
 // and physics simulations. `name` follows Clove's naming rules for platforms in development; `motion` says what the
 // loop in public/models/<id>/motion.json is, from that file's own "how" line.
@@ -16,7 +16,7 @@ export const platforms: Platform[] = [
   {
     id: 'tk1',
     name: 'TK1',
-    what: 'A modular humanoid any AI model can drive (in design and simulation).',
+    what: 'A modular humanoid designed for different control models (in design and simulation).',
     facts: [
       { k: 'Height (CAD)', v: '1.12 m' },
       { k: 'Mass (CAD)', v: '21.8 kg' },
@@ -38,11 +38,11 @@ export const platforms: Platform[] = [
   {
     id: 'glove1',
     name: 'TK Glove1',
-    what: 'A 13-DOF exoskeleton glove designed to drive hand1 (in design and simulation).',
+    what: 'A 13-DOF exoskeleton glove designed to control TK Hand1 (in design and simulation).',
     facts: [
       { k: 'Joints', v: '13' },
       { k: 'Fingertips', v: 'Bare' },
-      { k: 'Lets go in (firmware)', v: '120 ms' },
+      { k: 'Release time (firmware)', v: '120 ms' },
     ],
     motion: 'Home to loose fist: posed by the CAD kinematics',
   },

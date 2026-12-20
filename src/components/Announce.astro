@@ -50,8 +50,11 @@ import { ANNOUNCE } from '../config/site';
     }
   }
   @media (max-width: 480px) {
+    .announce {
+      padding-inline: 8px;
+    }
     .small {
-      font-size: 13px;
+      font-size: clamp(11px, 3.45vw, 13px);
       line-height: 20px;
     }
     p {

@@ -9,15 +9,15 @@ import { TK } from '../config/site';
 import { platforms } from '../data/totalKinematics';
 
 const out = [
-  { href: TK.site, name: 'totalkinematics.tech', text: 'The Total Kinematics site, with every platform and its numbers.' },
-  { href: TK.research, name: 'Research', text: 'Papers on the platforms and how they were engineered, with their sources.' },
-  { href: TK.github, name: 'GitHub', text: 'Total Kinematics on GitHub.' },
+  { href: TK.site, name: 'totalkinematics.tech', text: 'Platform specifications' },
+  { href: TK.research, name: 'Research', text: 'Engineering papers and references' },
+  { href: TK.github, name: 'GitHub', text: 'Source repositories' },
 ];
 ---
 
 <Layout
   title="Total Kinematics · Clove Robotics"
-  description="Total Kinematics is the hardware wing of Clove Robotics. It designs and builds the robots: TK1, TK Hand1, TK Glove1 and TK Dog1, all in design and simulation."
+  description="Explore CAD models and simulations of four Total Kinematics designs for Clove Robotics, including TK1, TK Hand1, TK Glove1 and TK Dog1."
   og="total-kinematics"
   ogAlt="Total Kinematics, part of Clove Robotics."
   tone="dark"
@@ -25,10 +25,10 @@ const out = [
   <section class="head" data-theme="dark" aria-labelledby="tk-title">
     <div class="wrap">
       <div class="reveal"><TKLockup ground="dark" size={52} /></div>
-      <h1 id="tk-title" class="display words"><Words text="The body." /></h1>
+      <h1 id="tk-title" class="display words"><Words text="Robotic platforms" /></h1>
       <div class="head-cols">
-        <p class="lede reveal" style="--d:160ms">Total Kinematics is the hardware wing of Clove Robotics. It designs and builds the robots: humanoids, hands and the instruments around them.</p>
-        <p class="muted reveal" style="--d:220ms">Every model here is CAD and physics simulation. The hardware is not built yet.</p>
+        <p class="lede reveal" style="--d:160ms">Total Kinematics is Clove’s hardware team. Its designs span manipulation, locomotion and teleoperation.</p>
+        <p class="muted reveal" style="--d:220ms">Explore four platforms in development through CAD models and simulated motion.</p>
       </div>
     </div>
   </section>
@@ -50,7 +50,7 @@ const out = [
         <div class="viewer-grid">
           <figure class="stage-figure">
             <Stage model="tk1" label="A hidden-line CAD drawing of the chosen Total Kinematics platform, moving through one loop of simulated motion." />
-            <p class="small muted hint">Drag to turn the model.</p>
+            <p class="small muted hint">Drag to rotate.</p>
           </figure>
           <div class="panels">
             {
@@ -81,10 +81,10 @@ const out = [
 
   <section class="section" id="principle" aria-labelledby="principle-title">
     <div class="wrap split">
-      <h2 id="principle-title" class="h1 words"><Words text="The robot, its contacts and its environment are one kinematic system." /></h2>
+      <h2 id="principle-title" class="h1 words"><Words text="Designing for contact" /></h2>
       <div class="prose reveal">
-        <p class="lede">A robot is designed together with what it touches and where it works.</p>
-        <p class="muted">Clove’s models are the mind. These platforms are the body.</p>
+        <p class="lede">A fingertip on a handle and a foot on the ground both constrain how a robot can move.</p>
+        <p class="muted">Total Kinematics treats the robot, its points of contact and its surroundings as one mechanical system.</p>
       </div>
     </div>
   </section>
@@ -92,10 +92,10 @@ const out = [
   <section class="section raised" id="any-body" aria-labelledby="any-body-title">
     <div class="wrap">
       <div class="split">
-        <h2 id="any-body-title" class="h1 words"><Words text="One body among several." /></h2>
+        <h2 id="any-body-title" class="h1 words"><Words text="Across robot designs" /></h2>
         <div class="prose reveal">
-          <p class="lede">Clove’s execution models are designed to run on robots Clove did not build. A Total Kinematics platform is one body among several.</p>
-          <p class="muted">Designing our own robots means we know one body down to the fastener. It does not tie the model to that body.</p>
+          <p class="lede">Our aim is to adapt the same execution model to robots from different manufacturers.</p>
+          <p class="muted">Our own designs give us a reference for studying how changes in joint layout and reach affect control.</p>
         </div>
       </div>
       <div class="block reveal">
@@ -153,10 +153,10 @@ const out = [
 
 <style>
   .head {
-    padding-block: calc(var(--header-h) + clamp(56px, 8vw, 112px)) clamp(40px, 5vw, 64px);
+    padding-block: calc(var(--header-h) + clamp(40px, 5vw, 76px)) clamp(40px, 5vw, 64px);
   }
   .head h1 {
-    margin-top: var(--space-5);
+    margin-top: var(--space-4);
   }
   .head-cols {
     display: grid;

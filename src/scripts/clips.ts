@@ -29,7 +29,39 @@ export function setupClips() {
       else started();
     });
 
-    const wants = () => (asked ? asked === 'play' : !reduced) && visible;
+    const shots = [...clip.querySelectorAll<HTMLButtonElement>('[data-shot]')];
+    const caption = clip.querySelector<HTMLElement>('[data-scene-name]');
+    if (shots.length && caption) {
+      // Each scene lasts six seconds, with a one-second dissolve into the next.
+      const duration = 6;
+      const showScene = () => {
+        // Switch the caption at the midpoint of the dissolve, including at the loop.
+        const position = ((video.currentTime + 0.5) / duration) % shots.length;
+        const index = Math.min(shots.length - 1, Math.floor(position));
+        if (clip.dataset.scene !== String(index)) {
+          clip.dataset.scene = String(index);
+          caption.textContent = shots[index].dataset.shot!;
+          shots.forEach((shot, i) => shot.setAttribute('aria-current', String(i === index)));
+        }
+        shots.forEach((shot, i) => {
+          shot.style.setProperty('--progress', String(Math.max(0, Math.min(1, position - i))));
+        });
+      };
+      video.addEventListener('timeupdate', showScene);
+      video.addEventListener('emptied', showScene);
+      video.addEventListener('seeked', () => {
+        showScene();
+        started();
+      });
+      shots.forEach((shot, i) => {
+        shot.addEventListener('click', () => {
+          if (video.readyState === 0) video.preload = 'auto';
+          video.currentTime = i * duration;
+        });
+      });
+    }
+
+    const wants = () => (asked ? asked === 'play' : !reduced) && visible && !document.hidden;
     const sync = () => {
       const playing = asked ? asked === 'play' : !reduced;
       button.textContent = playing ? 'Pause' : 'Play';
@@ -37,13 +69,18 @@ export function setupClips() {
       if (wants()) {
         video.autoplay = true;
         // A browser may refuse to play (data saver, no decoder): the still stays, which is the right fallback.
-        video.play().catch(() => {});
+        video.play().catch((error) => {
+          if (!wants() || error.name === 'AbortError') return;
+          asked = 'pause';
+          sync();
+        });
       } else {
         video.autoplay = false;
         video.pause();
       }
     };
 
+    document.addEventListener('visibilitychange', sync);
     button.hidden = false;
     button.addEventListener('click', () => {
       const playing = asked ? asked === 'play' : !reduced;

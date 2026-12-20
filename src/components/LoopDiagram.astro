@@ -8,10 +8,10 @@ interface Props {
 const { id } = Astro.props;
 
 const steps = [
-  { key: 'see', name: 'See', caption: 'Video in', text: 'Video comes in from the robot’s cameras.' },
-  { key: 'act', name: 'Act', caption: 'Actions out', text: 'The model puts out robot actions in real time.' },
-  { key: 'again', name: 'See again', caption: 'Goal met?', text: 'The model watches what its last move did. If the goal is not met, it corrects and goes round again.' },
-  { key: 'finish', name: 'Finish', caption: 'Task complete', text: 'The loop ends when the task is complete, and not before.' },
+  { key: 'see', name: 'See', caption: 'Video in', text: 'The cameras show the robot and its surroundings.' },
+  { key: 'act', name: 'Act', caption: 'Actions out', text: 'The model selects a movement based on the current view.' },
+  { key: 'again', name: 'See again', caption: 'Goal met?', text: 'New frames show the outcome and guide any correction.' },
+  { key: 'finish', name: 'Finish', caption: 'Task complete', text: 'The robot stops when the scene meets the task criteria.' },
 ] as const;
 const live = 'again';
 

@@ -10,28 +10,27 @@ import WiresharksMark from '../components/WiresharksMark.astro';
 import { CONTACT_EMAIL, CONTACT_HREF } from '../config/site';
 
 const ways = [
-  { name: 'Everyone is a member of technical staff.', text: 'One title, whatever the work: models, robots, hardware or operations.' },
-  { name: 'We claim what we have measured.', text: 'Until results exist, we say what we intend and nothing more.' },
+  { name: 'One title across disciplines.', text: 'Everyone at Clove is a member of technical staff, from machine learning to operations.' },
+  { name: 'Evidence for every claim.', text: 'We report the conditions of each trial alongside the outcome.' },
 ];
 ---
 
 <Layout
   title="About · Clove Robotics"
-  description="Clove Robotics builds execution models, the robots that run them, and the security that protects both. The company, its name, its principles and how it works."
+  description="Clove Robotics brings together research in visual feedback, robot design and security for tasks at home and in space."
   og="about"
   ogAlt="About Clove Robotics."
 >
   <PageHead title="We measure robots by what they finish.">
-    <p>Clove Robotics builds execution models and the robots that run them, for the home and for space.</p>
+    <p>Clove Robotics brings together robot learning, mechanical design and security.</p>
   </PageHead>
 
   <section class="section company" id="company" aria-labelledby="company-title">
     <div class="wrap split">
       <h2 id="company-title" class="h1 words"><Words text="The company" /></h2>
       <div class="prose reveal">
-        <p class="lede">Most robot models predict the next move. Clove builds models that finish the task: execution models.</p>
-        <p class="muted">They see, act, check what happened and act again, on any robot body. Total Kinematics builds our own robots. Wiresharks secures the models, the robots and their networks.</p>
-        <p class="muted">We are at the research stage, with no results published yet.</p>
+        <p class="lede">We study how robots can finish tasks that take many steps, from loading a dishwasher to inspecting a spacecraft.</p>
+        <p class="muted">We focus on how a robot can use visual feedback to adjust when an object shifts or a grasp slips.</p>
       </div>
     </div>
   </section>
@@ -44,8 +43,8 @@ const ways = [
       <div>
         <h2 id="name-title" class="h1 words"><Words text="The name" /></h2>
         <div class="prose reveal">
-          <p class="lede">CLoVE (Closed Loop Vision Execution) is the architecture, and it is where the name comes from.</p>
-          <p class="muted">A clove is a flower bud picked before it opens, with four points around a closed crown. For centuries it crossed oceans: small, dense, durable enough to arrive intact. The acronym and the bud meet in one shape: a loop held closed, built to finish a long voyage.</p>
+          <p class="lede">Clove takes its name from our model architecture, CLoVE (Closed Loop Vision Execution).</p>
+          <p class="muted">A clove is a flower bud with four points around a closed crown. That shape echoes the closed loop in our mark.</p>
         </div>
       </div>
     </div>
@@ -53,21 +52,21 @@ const ways = [
 
   <section class="section" id="wings" aria-labelledby="wings-title">
     <div class="wrap">
-      <h2 id="wings-title" class="h1 words list-title"><Words text="One company, three wings" /></h2>
+      <h2 id="wings-title" class="h1 words list-title"><Words text="Research and engineering" /></h2>
       <div class="wings">
         <article class="reveal">
           <h3 class="h2">Execution models</h3>
-          <p class="muted">The mind. One model family: video in, robot actions out, until the task is finished.</p>
+          <p class="muted">We design models that translate video into robot actions across different types of hardware.</p>
           <a class="link" href="/models/">Execution models <Arrow /></a>
         </article>
         <article class="reveal" style="--d:80ms">
           <TKLockup size={40} />
-          <p class="muted">The body. Total Kinematics designs and builds the robots: humanoids, hands and the instruments around them.</p>
+          <p class="muted">Total Kinematics designs robots and the equipment used to control them.</p>
           <a class="link" href="/total-kinematics/">Total Kinematics <Arrow /></a>
         </article>
         <article class="reveal" style="--d:160ms">
           <h3 class="h2"><WiresharksMark />Wiresharks</h3>
-          <p class="muted">The shield. Wiresharks builds Raptor, an autonomous security agent, and Talon-1, the model behind it.</p>
+          <p class="muted">Wiresharks develops security tools for models, robots and their networks.</p>
           <a class="link" href="https://wiresharks.tech" rel="noopener">wiresharks.tech <Arrow out /></a>
         </article>
       </div>
@@ -83,7 +82,7 @@ const ways = [
 
   <section class="section" id="how" aria-labelledby="how-title">
     <div class="wrap split">
-      <h2 id="how-title" class="h1 words"><Words text="How the company works" /></h2>
+      <h2 id="how-title" class="h1 words"><Words text="How we work" /></h2>
       <ul class="ways">
         {
           ways.map((way, i) => (
@@ -99,9 +98,9 @@ const ways = [
 
   <section class="section contact" data-theme="dark" id="contact" aria-labelledby="contact-title">
     <div class="wrap split">
-      <h2 id="contact-title" class="h1 words"><Words text="Write to us." /></h2>
+      <h2 id="contact-title" class="h1 words"><Words text="Contact Clove" /></h2>
       <div class="reveal">
-        <p class="lede">For research, partnerships, press and work, there is one address.</p>
+        <p class="lede">Reach us about research, partnerships, press or careers.</p>
         <div class="links">
           <a class="btn btn-solid" href={CONTACT_HREF}>{CONTACT_EMAIL} <Arrow out /></a>
           <a class="btn btn-quiet" href="/careers/">Careers</a>

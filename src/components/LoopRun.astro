@@ -10,13 +10,13 @@ interface Props {
 }
 const { id } = Astro.props;
 
-const thesis = 'Most robot models are built to predict the next move. Clove builds models to finish the task.';
+const thesis = 'How does a robot recover when a grasp slips?';
 const beats = [
-  'Video comes in from the robot’s cameras.',
-  'The model puts out robot actions in real time.',
-  'It watches what its last move did.',
-  'Goal not met. It corrects and goes round again.',
-  'The loop ends when the task is complete.',
+  'The camera shows the object in reach.',
+  'The model directs the gripper to close.',
+  'The next frames reveal a slip.',
+  'The model adjusts the grasp and tries again.',
+  'The loop ends once the object is secure.',
 ];
 const nodes = [
   { key: 'see', name: 'See', caption: 'Video in' },
@@ -85,7 +85,7 @@ function head(points: Point[]) {
 const alt = 'Closed loop: see, act, see again. If the goal is not met, correct and see again. If it is met, finish.';
 ---
 
-<section class="run" data-run data-theme="dark" aria-labelledby={`${id}-title`}>
+<section class="run" id={id} data-run data-theme="dark" aria-labelledby={`${id}-title`}>
   <div class="pin">
     <div class="figure" data-signal>
       {
@@ -115,7 +115,7 @@ const alt = 'Closed loop: see, act, see again. If the goal is not met, correct a
     <div class="copy">
       <div class="beat on" data-beat="0">
         <h2 id={`${id}-title`} class="statement words" data-manual><Words text={thesis} /></h2>
-        <p class="lede muted">We call them execution models.</p>
+        <p class="lede muted">An example of closed-loop control</p>
       </div>
       <ol>
         {
@@ -140,6 +140,7 @@ const alt = 'Closed loop: see, act, see again. If the goal is not met, correct a
 <style>
   /* Resting state: a plain section with the finished diagram and every sentence. */
   .run {
+    scroll-margin-top: calc(-1 * (var(--bar-h) + var(--bar-inset) * 2));
     padding-block: var(--section);
   }
   .pin {
@@ -179,13 +180,14 @@ const alt = 'Closed loop: see, act, see again. If the goal is not met, correct a
     fill: var(--surface);
     stroke: var(--ink);
     stroke-width: 1.5;
-    transition:
-      fill 220ms var(--ease),
-      stroke 220ms var(--ease);
   }
+  /* Release the colour immediately when the moving square leaves a node. */
   .node.live rect {
     fill: var(--signal);
     stroke: var(--signal);
+    transition:
+      fill 220ms var(--ease),
+      stroke 220ms var(--ease);
   }
   .t {
     font: 500 12px var(--font-mono);
@@ -267,8 +269,8 @@ const alt = 'Closed loop: see, act, see again. If the goal is not met, correct a
       visibility 0s;
   }
   .run.live .statement {
-    font: 600 clamp(28px, 4vw, 56px) / 1.08 var(--font-sans);
-    letter-spacing: -0.022em;
+    font: 500 clamp(28px, 4vw, 56px) / 1.08 var(--font-sans);
+    letter-spacing: -0.04em;
   }
   .run.live .beat[data-beat='0'] {
     max-width: 26ch;

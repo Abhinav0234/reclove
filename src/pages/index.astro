@@ -9,27 +9,34 @@ import Companies from '../components/Companies.astro';
 import RingCrop from '../components/RingCrop.astro';
 import Stage from '../components/Stage.astro';
 import TKLockup from '../components/TKLockup.astro';
-import { PRINCIPLES, TAGLINE } from '../config/site';
+import { DESCRIPTOR, PRINCIPLES, TAGLINE } from '../config/site';
 ---
 
 <Layout
-  title="Clove Robotics: execution models and the robots that run them"
-  description="Clove Robotics builds execution models: robot foundation models that run a closed loop of seeing, acting and seeing again until the task is finished. For the home and for space."
+  title="Clove Robotics · Execution models and robotics"
+  description={DESCRIPTOR}
+  tone="dark"
   og="home"
   ogAlt="Clove Robotics. Vision. Action. Execution."
 >
-  <link slot="head" rel="preload" as="image" href="/media/orbit.webp" type="image/webp" fetchpriority="high" />
+  <link slot="head" rel="preload" as="image" href="/media/flight.webp" type="image/webp" fetchpriority="high" />
 
   <section class="hero" aria-labelledby="hero-title">
     <div class="frame" data-theme="dark" data-hero>
-      <Clip name="orbit" fill lead class="hero-clip" />
+      <Clip name="flight" fill lead />
       <div class="scrim" aria-hidden="true"></div>
       <div class="copy" data-hero-copy>
-        <h1 id="hero-title" class="hero-title words"><Words text={TAGLINE} /></h1>
-        <p class="lede reveal" style="--d:320ms">Clove Robotics builds execution models and the robots that run them, for the home and for space.</p>
-        <div class="actions reveal" style="--d:420ms">
-          <a class="btn btn-solid" href="/models/">Execution models <Arrow /></a>
-          <a class="btn btn-quiet" href="/total-kinematics/">Total Kinematics</a>
+        <h1 id="hero-title" class="hero-title words" aria-label={TAGLINE} data-signal>
+          {TAGLINE.split(' ').map((word, i, words) => (
+            <span class="word" style={`--i:${i}`}>
+              {i === words.length - 1 ? <>{word.slice(0, -1)}<span class="stop">.</span></> : word}
+            </span>
+          ))}
+        </h1>
+        <p class="lede reveal" style="--d:220ms">{DESCRIPTOR}</p>
+        <div class="actions reveal" style="--d:300ms">
+          <a href="/models/">Execution models <Arrow /></a>
+          <a href="/total-kinematics/">Total Kinematics <Arrow /></a>
         </div>
       </div>
     </div>
@@ -39,12 +46,9 @@ import { PRINCIPLES, TAGLINE } from '../config/site';
 
   <section class="section" id="any-body" aria-labelledby="any-body-title">
     <div class="wrap">
-      <h2 id="any-body-title" class="statement words"><Words text="One model. Any body." /></h2>
+      <h2 id="any-body-title" class="statement words"><Words text="One model, many robots." /></h2>
       <div class="under">
-        <div class="reveal">
-          <p class="lede">Clove’s models are designed to run on robots from any manufacturer, with minimal fine-tuning for each new body.</p>
-          <p class="muted gap">This is a design goal. We have no results on any body yet.</p>
-        </div>
+        <p class="lede reveal">Our goal is to adapt one family of execution models to different robots with minimal fine-tuning for each new design.</p>
       </div>
       <div class="reveal diagram">
         <BodiesDiagram id="home-bodies" />
@@ -55,23 +59,21 @@ import { PRINCIPLES, TAGLINE } from '../config/site';
   <section class="section wings" id="wings" data-theme="dark" aria-labelledby="wings-title">
     <div class="wrap wings-grid">
       <div class="wings-copy">
-        <h2 id="wings-title" class="statement words"><Words text="The mind and the body." /></h2>
-        <p class="lede muted reveal">Clove builds the models. Total Kinematics builds the robots. Wiresharks keeps both secure.</p>
+        <h2 id="wings-title" class="statement words"><Words text="Models and hardware." /></h2>
         <div class="wing reveal">
           <h3 class="h2">Execution models</h3>
-          <p class="muted">One model family that takes in video and puts out robot actions, in a closed loop.</p>
+          <p class="muted">Clove studies how robots can use video feedback to correct a movement as a task unfolds.</p>
           <a class="link" href="/models/">How the loop works <Arrow /></a>
         </div>
         <div class="wing reveal">
           <TKLockup ground="dark" size={40} />
-          <p class="muted">Total Kinematics designs and builds the robots: humanoids, hands and the instruments around them.</p>
+          <p class="muted">Our hardware team designs humanoids, robotic hands, teleoperation gloves and quadrupeds.</p>
           <a class="link" href="/total-kinematics/">See the platforms <Arrow /></a>
         </div>
       </div>
       <figure class="wings-stage reveal">
         <Stage model="tk1" label="A hidden-line CAD drawing of the TK1 humanoid, walking in place in simulation." />
-        {/* ui-smell-ok: design-system label style, captioning what the drawing is and that it is not hardware */}
-        <figcaption class="label muted">TK1 · CAD drawing, not hardware · Walk simulated in MuJoCo</figcaption>
+        <figcaption class="label muted">TK1 · CAD model · Walking simulation in MuJoCo</figcaption>
       </figure>
     </div>
   </section>
@@ -80,29 +82,30 @@ import { PRINCIPLES, TAGLINE } from '../config/site';
     <div class="wrap">
       <h2 id="pairing-title" class="statement words"><Words text="From the kitchen to orbit." /></h2>
       <div class="under">
-        <p class="lede reveal">One loop for both, held to one standard: the task is finished.</p>
+        <p class="lede reveal">Two settings guide our research into tasks that require precise contact and recovery.</p>
       </div>
       <div class="pair">
         <article class="place home field-clove reveal">
           <RingCrop class="ring" ring="#f5f2ec" square="#f5f2ec" />
           <div class="place-copy">
             <h3 class="h2">For the home</h3>
-            <p>A cleared table. A loaded dishwasher. Folded laundry.</p>          </div>
+            <p>Clearing a table, loading a dishwasher and folding laundry.</p>
+          </div>
         </article>
         <article class="place space reveal" data-theme="dark" style="--d:80ms">
           <Clip name="grasp" fill />
           <div class="place-copy">
             <h3 class="h2">For space</h3>
-            <p>Capture, inspection and repair: long tasks where a slip has to be recovered.</p>
+            <p>Inspecting spacecraft, capturing cargo and repairing equipment in orbit.</p>
           </div>
         </article>
-      </div>    </div>
+      </div>
+    </div>
   </section>
 
   <section class="section raised" id="companies" aria-labelledby="companies-title">
     <div class="wrap">
-      <div class="band-head">
-        <h2 id="companies-title" class="statement words"><Words text="Companies" /></h2>      </div>
+      <h2 id="companies-title" class="statement words"><Words text="Companies" /></h2>
       <Companies />
       <a class="link more reveal" href="/companies/">About the companies <Arrow /></a>
     </div>
@@ -114,8 +117,8 @@ import { PRINCIPLES, TAGLINE } from '../config/site';
       <ul class="index">
         <li class="reveal">
           <h3 class="h3">Research</h3>
-          <p class="muted">In research. No results published yet.</p>
-          <a class="link" href="/models/#measures">What we will measure <Arrow /></a>
+          <p class="muted">Task completion, recovery and time between human interventions.</p>
+          <a class="link" href="/models/#measures">Evaluation criteria <Arrow /></a>
         </li>
         <li class="reveal" style="--d:60ms">
           <h3 class="h3">Principles</h3>
@@ -154,24 +157,19 @@ import { PRINCIPLES, TAGLINE } from '../config/site';
 </script>
 
 <style>
-  /* The hero is a frame of footage set into the page, with the title bar clear above it. */
   .hero {
-    padding: var(--header-h) var(--bar-inset) var(--bar-inset);
+    padding: var(--bar-inset);
   }
   .frame {
     position: relative;
     isolation: isolate;
     display: grid;
-    align-items: end;
-    height: calc(100vh - var(--announce-h) - var(--header-h) - var(--bar-inset));
-    height: calc(100svh - var(--announce-h) - var(--header-h) - var(--bar-inset));
-    min-height: 520px;
-    padding: var(--space-5) var(--pad) clamp(96px, 14vh, 136px);
+    place-items: center;
+    min-height: max(500px, calc(100svh - var(--announce-h) - 2 * var(--bar-inset)));
+    padding: var(--header-h) 3vw max(112px, 21svh);
     overflow: hidden;
-    background: #14171a;
-  }
-  .hero :global(.hero-clip) {
-    --clip-pad: var(--space-4);
+    border-radius: clamp(14px, 1.5vw, 24px);
+    background: #050607;
   }
   .space {
     --clip-pad: var(--space-4);
@@ -180,25 +178,111 @@ import { PRINCIPLES, TAGLINE } from '../config/site';
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: rgb(20 23 26 / 0.32);
+    background: linear-gradient(0deg, rgb(2 5 9 / 0.86), transparent 29%, transparent 78%, rgb(2 5 9 / 0.72));
+    pointer-events: none;
   }
   .copy {
     position: relative;
     z-index: 3;
     text-align: center;
     opacity: calc(1 - var(--leave, 0) * 1.2);
-    transform: translate3d(0, calc(var(--leave, 0) * -56px), 0);
+    transform: translate3d(0, calc(var(--leave, 0) * -44px), 0);
+  }
+  .hero-title {
+    display: flex;
+    justify-content: center;
+    gap: 0.23em;
+    font: 500 min(7.55vw, 14svh, 156px)/1 var(--font-sans);
+    letter-spacing: -0.052em;
+  }
+  .hero-title .word {
+    transition: opacity 800ms var(--ease-out), transform 900ms var(--ease-out);
+    transition-delay: calc(var(--i) * 115ms);
+  }
+  .stop {
+    color: var(--signal);
   }
   .hero .lede {
-    max-width: 40ch;
-    margin: var(--space-4) auto 0;
+    margin: clamp(14px, 1.65svh, 22px) auto 0;
+    font-size: clamp(18px, 1.74vw, 29px);
+    line-height: 1.32;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .actions,
+  .actions a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
   .actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    margin-top: var(--space-4);
+    gap: clamp(18px, 2vw, 32px);
+    margin-top: clamp(10px, 1.6svh, 24px);
+  }
+  .actions a {
+    min-height: 44px;
+    gap: 10px;
+    font: 500 clamp(16px, 1.4vw, 24px)/1.2 var(--font-sans);
+    letter-spacing: -0.01em;
+  }
+  .actions a:first-child::after {
+    content: '';
+    width: 1px;
+    height: 1em;
+    background: currentColor;
+    opacity: 0.55;
+    margin-left: calc(clamp(18px, 2vw, 32px) - 10px);
+  }
+  .actions :global(.arrow) {
+    width: 1em;
+    height: 1em;
+    transition: transform 240ms var(--ease-out);
+  }
+  .actions a:hover :global(.arrow) {
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 760px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
+    .frame {
+      min-height: max(514px, calc(100svh - var(--announce-h) - 2 * var(--bar-inset)));
+      padding-bottom: max(140px, 24svh);
+    }
+    .hero-title {
+      flex-direction: column;
+      gap: 0;
+      font-size: min(17vw, 9svh, 112px);
+      line-height: 0.96;
+    }
+    .hero .lede {
+      max-width: 34ch;
+      font-size: clamp(16px, 4.15vw, 21px);
+    }
+    .actions {
+      gap: 12px;
+    }
+    .actions a {
+      gap: 4px;
+      font-size: clamp(12px, 3.6vw, 17px);
+    }
+    .actions a:first-child::after {
+      margin-left: 8px;
+    }
+  }
+  @media (max-height: 560px) and (orientation: landscape) {
+    .frame {
+      min-height: max(296px, calc(100svh - var(--announce-h) - 2 * var(--bar-inset)));
+      padding-block: 60px 92px;
+    }
+    .hero .lede {
+      margin-top: 12px;
+      font-size: 15px;
+    }
+    .actions {
+      margin-top: 4px;
+    }
+    .actions a {
+      font-size: 14px;
+    }
   }
 
   /* A section opens on one large sentence. What explains it sits under it, set to the right. */
@@ -215,9 +299,6 @@ import { PRINCIPLES, TAGLINE } from '../config/site';
     grid-column: 2;
     max-width: 56ch;
   }
-  .gap {
-    margin-top: var(--space-3);
-  }
   .diagram {
     margin-top: var(--space-6);
   }
@@ -227,10 +308,6 @@ import { PRINCIPLES, TAGLINE } from '../config/site';
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: var(--space-5);
     align-items: center;
-  }
-  .wings-copy .lede {
-    margin-top: var(--space-4);
-    max-width: 30ch;
   }
   .wing {
     margin-top: var(--space-4);
@@ -297,11 +374,7 @@ import { PRINCIPLES, TAGLINE } from '../config/site';
     pointer-events: none;
   }
 
-  .band-head {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: var(--space-5);
-    align-items: end;
+  #companies-title {
     margin-bottom: var(--space-5);
   }
   .more {
@@ -333,7 +406,6 @@ import { PRINCIPLES, TAGLINE } from '../config/site';
     .under,
     .wings-grid,
     .pair,
-    .band-head,
     .index li {
       grid-template-columns: 1fr;
     }
@@ -349,8 +421,7 @@ import { PRINCIPLES, TAGLINE } from '../config/site';
     .index {
       margin-top: var(--space-5);
     }
-    .band-head {
-      gap: var(--space-3);
+    #companies-title {
       margin-bottom: var(--space-4);
     }
     .index li {
@@ -362,20 +433,6 @@ import { PRINCIPLES, TAGLINE } from '../config/site';
     }
     .place {
       min-height: 440px;
-    }
-    .frame {
-      padding-bottom: 112px;
-    }
-    .actions {
-      flex-wrap: nowrap;
-      gap: 8px;
-    }
-    .actions :global(.btn) {
-      padding-inline: 14px;
-    }
-    .hero :global(.hero-clip .still),
-    .hero :global(.hero-clip video) {
-      object-position: 26% 50%;
     }
   }
 </style>

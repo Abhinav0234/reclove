@@ -16,13 +16,13 @@ const tk = uri('public/brand/tk/total-kinematics-horizontal-reverse.svg', 'image
 const ring = 'M86.64 37.65A40 40 0 1 1 67.39 13.02L59.64 27.01A24 24 0 1 0 71.18 41.79Z';
 
 const cards = [
-  { name: 'home', title: 'Vision. Action. Execution.', line: 'Execution models and the robots that run them, for the home and for space.' },
-  { name: 'models', title: 'Execution models', line: 'Video in, robot actions out, in a closed loop, until the task is finished.' },
-  { name: 'total-kinematics', title: 'The body.', line: 'Total Kinematics is the hardware wing of Clove Robotics.', tk: true },
-  { name: 'about', title: 'We measure robots by what they finish.', line: 'The company, its name and its principles.' },
-  { name: 'careers', title: 'Help us close the loop.', line: 'Hiring builders across machine learning, robotics, hardware and operations.' },
-  { name: 'companies', title: 'Companies', line: 'Total Kinematics, Wiresharks and banû, under Clove Robotics.' },
-  { name: 'brand', title: 'Brand', line: 'Logos, colours and type for writing about Clove Robotics.' },
+  { name: 'home', title: 'Vision. Action. Execution.', line: 'Execution models and robots for the home and space.' },
+  { name: 'models', title: 'Execution models', line: 'Research in visual feedback, task completion and recovery.' },
+  { name: 'total-kinematics', title: 'Robotic platforms', line: 'CAD models and simulations from Total Kinematics.', tk: true },
+  { name: 'about', title: 'We measure robots by what they finish.', line: 'Our research, engineering and principles.' },
+  { name: 'careers', title: 'Careers at Clove', line: 'Hiring across machine learning, robotics, hardware and operations.' },
+  { name: 'companies', title: 'Companies', line: 'Total Kinematics, Wiresharks and banû.' },
+  { name: 'brand', title: 'Brand', line: 'Clove Robotics logos, colour tokens and typography guidelines.' },
 ];
 // ONLY=companies draws one card and leaves the other files as they are.
 const only = process.env.ONLY?.split(',');
