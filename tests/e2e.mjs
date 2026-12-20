@@ -112,8 +112,9 @@ async function checkPage(path, viewport, reduced) {
     });
     const before = await bar();
     await page.mouse.wheel(0, 900);
-    await page.waitForTimeout(900);
-    const after = await bar();
+    // Wait for the change itself, not a fixed time: a busy page (the TK stage on a slow runner) can take longer than a second.
+    let after = await bar();
+    for (const start = Date.now(); after === before && Date.now() - start < 6000; after = await bar()) await page.waitForTimeout(150);
     if (!before || before === after) fail(where, `title bar did not morph on scroll (${before} -> ${after})`);
   }
   for (const href of info.links) {
