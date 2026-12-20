@@ -34,7 +34,7 @@ Bracketed values are placeholders. Never publish an illustrative number.
 
 **Boilerplate (40 words).** Clove Robotics builds execution models: robot foundation models that run a closed loop of seeing, acting and seeing again until the task is finished. One model family is designed to work across any manufacturer's robots, in homes and in space.
 
-**About (100 words).** Most robot models are built to predict the next move. Clove builds models to finish the task. We call them execution models. They take in video and put out robot actions in real time, then look at what happened and act again. That closed loop is what lets a robot keep going, recover from a slip, and complete the work. They are grounded in physics and designed to run on any robot body with minimal fine-tuning. Our hardware wing, Total Kinematics, builds our own robots for the home and for space. Our security wing, Wiresharks, keeps the models and robots secure. CLOVE stands for Closed-Loop Vision Execution.
+**About (100 words).** Most robot models are built to predict the next move. Clove builds models to finish the task. We call them execution models. They take in video and put out robot actions in real time, then look at what happened and act again. That closed loop is what lets a robot keep going, recover from a slip, and complete the work. They are grounded in physics and designed to run on any robot body with minimal fine-tuning. Our hardware wing, Total Kinematics, builds our own robots for the home and for space. Our security wing, Wiresharks, keeps the models and robots secure. CLoVE stands for Closed Loop Vision Execution.
 
 **Proof-point headlines.** A count, a condition, a completion. No adjectives. Publish only with measured results.
 - "[n] shirts folded in a row. [r] recoveries. No human input."
@@ -48,8 +48,8 @@ Until results exist, say what we intend: "We measure robots by what they finish.
 ## Writing the name
 
 - **Clove** in ordinary use. **Clove Robotics** on first formal mention and in anything legal. Never "clove" lowercase, "Clove.ai", "CloveAI" or "Clove's AI". "Clove's models" is fine.
-- **CLOVE** in capitals only for the acronym or the architecture as a technical term, never as the company name in prose.
-- The expansion is **Closed-Loop Vision Execution**: title case, hyphen in Closed-Loop. Give it once, at the first technical mention, as "CLOVE (Closed-Loop Vision Execution)". Do not bold the initials. Leave it out of home-product copy.
+- **CLoVE**, with a lowercase o, only for the acronym or the architecture as a technical term, never as the company name in prose.
+- The expansion is **Closed Loop Vision Execution**: title case, no hyphen. Give it once per page, at the first technical mention, as "CLoVE (Closed Loop Vision Execution)". It appears on the About and Models pages. Do not bold the initials. Leave it out of home-product copy.
 - **closed loop** as a noun, **closed-loop** before a noun ("closed-loop control").
 - **execution model** is lowercase and generic. It is the category we want others to adopt.
 
@@ -74,4 +74,4 @@ Until results exist, say what we intend: "We measure robots by what they finish.
 
 ## The name
 
-A clove is a flower bud picked before it opens, with four points around a closed crown. For centuries it crossed oceans: small, dense, durable enough to arrive intact. The acronym, Closed-Loop Vision Execution, and the bud meet in one shape: a loop held closed, built to finish a long voyage. Use this once, on an About page. Never in headlines, product names, puns or flavour language: no "spice it up", no "a pinch of", no garlic jokes. With agencies and labs, lead with the acronym. With home customers, let it simply be a name.
+A clove is a flower bud picked before it opens, with four points around a closed crown. For centuries it crossed oceans: small, dense, durable enough to arrive intact. The acronym, Closed Loop Vision Execution, and the bud meet in one shape: a loop held closed, built to finish a long voyage. Use this once, on an About page. Never in headlines, product names, puns or flavour language: no "spice it up", no "a pinch of", no garlic jokes. With agencies and labs, lead with the acronym. With home customers, let it simply be a name.

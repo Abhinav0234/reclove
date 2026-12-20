@@ -94,12 +94,13 @@ test('copy keeps to the brand rules', () => {
   }
 });
 
-test('the acronym and the clove-bud paragraph appear once, on the About page', () => {
+test('the acronym is CLoVE, expanded once on About and Models; the clove-bud paragraph once, on About', () => {
   for (const { file, html } of pages) {
     const words = text(html);
-    const expansions = words.match(/Closed-Loop Vision Execution/g)?.length ?? 0;
+    const expansions = words.match(/Closed Loop Vision Execution/g)?.length ?? 0;
+    assert.doesNotMatch(words, /Closed-Loop Vision|\bCLOVE\b/, `${file}: the acronym in its old form`);
     const buds = words.match(/flower bud/g)?.length ?? 0;
-    assert.equal(expansions, file === 'about/index.html' ? 1 : 0, `${file}: the acronym's expansion`);
+    assert.equal(expansions, ['about/index.html', 'models/index.html'].includes(file) ? 1 : 0, `${file}: the acronym's expansion`);
     assert.equal(buds, file === 'about/index.html' ? 1 : 0, `${file}: the clove-bud paragraph`);
   }
 });

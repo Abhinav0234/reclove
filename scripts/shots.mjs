@@ -12,6 +12,7 @@ const pages = [
   ['home', '/'],
   ['models', '/models/'],
   ['total-kinematics', '/total-kinematics/'],
+  ['companies', '/companies/'],
   ['about', '/about/'],
   ['careers', '/careers/'],
   ['404', '/no-such-page/'],
@@ -27,7 +28,11 @@ async function shot(page, path) {
     try {
       return await page.screenshot({ path, timeout: 45000 });
     } catch (error) {
-      if (attempt === 4) throw error;
+      // A stage can stall the software renderer for good. That is the test browser, not the page: note it and go on.
+      if (attempt === 3) {
+        console.log(`skipped ${path}: the screenshot timed out`);
+        return null;
+      }
       console.log(`retrying ${path}`);
     }
   }
@@ -66,6 +71,22 @@ for (const [name, path] of pages) {
         return box.top < window.innerHeight && box.bottom > 0;
       });
       if (stage) await page.waitForFunction(() => document.querySelector('[data-stage]')?.classList.contains('ready'), null, { timeout: 60000 }).catch(() => {});
+      // The software renderer draws a stage at a few frames a second, and an entrance starts on a frame.
+      // So wait until what is on screen has started to come in, then let it finish.
+      await page
+        .waitForFunction(
+          () =>
+            [...document.querySelectorAll('.reveal, .words')]
+              .filter((el) => !el.hasAttribute('data-manual'))
+              .filter((el) => {
+                const box = el.getBoundingClientRect();
+                return box.top < window.innerHeight * 0.85 && box.bottom > 0;
+              })
+              .every((el) => el.classList.contains('in')),
+          null,
+          { timeout: 20000 },
+        )
+        .catch(() => {});
       await page.waitForTimeout(stage ? 9000 : 2400);
       await shot(page, `${out}/${name}-${size}-${String(n).padStart(2, '0')}-${stop.id}.png`);
       n++;
@@ -80,6 +101,37 @@ for (const [name, path] of pages) {
         await page.waitForTimeout(9000);
         await shot(page, `${out}/${name}-${size}-platform-${id}.png`);
       }
+    }
+    if (name === 'home' && !process.env.REDUCED) {
+      // The loop mid-run: frames through the pinned section, with the square in transit and at rest.
+      const run = await page.evaluate(() => {
+        const el = document.querySelector('[data-run]');
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        return { top, travel: el.offsetHeight - window.innerHeight };
+      });
+      for (const share of [0.04, 0.2, 0.36, 0.44, 0.56, 0.7, 0.78, 0.9, 0.99]) {
+        await page.evaluate((y) => window.scrollTo(0, y), run.top + run.travel * share);
+        await page.waitForTimeout(900);
+        await shot(page, `${out}/${name}-${size}-loop-${String(Math.round(share * 100)).padStart(2, '0')}.png`);
+      }
+      // The title bar mid-morph, and the hero's words leaving.
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(900);
+      await page.evaluate(() => window.scrollTo(0, 260));
+      await page.waitForTimeout(170);
+      await shot(page, `${out}/${name}-${size}-bar-morphing.png`);
+      await page.waitForTimeout(900);
+      await shot(page, `${out}/${name}-${size}-bar-floating.png`);
+      // The hero as it loads: a new tab, shot at set times from the first paint.
+      const fresh = await browser.newPage({ viewport, deviceScaleFactor: 1 });
+      await fresh.goto(base + path, { waitUntil: 'commit' });
+      let at = 0;
+      for (const ms of [120, 400, 800, 1400, 2600]) {
+        await fresh.waitForTimeout(ms - at);
+        at = ms;
+        await shot(fresh, `${out}/${name}-${size}-load-${String(ms).padStart(4, '0')}.png`);
+      }
+      await fresh.close();
     }
     if (size === 'm' && name === 'home') {
       await page.evaluate(() => window.scrollTo(0, 600));

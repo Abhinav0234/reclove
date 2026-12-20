@@ -231,7 +231,8 @@ const out = [
     display: none;
     margin-top: var(--space-2);
   }
-  @media (hover: hover) and (pointer: fine) {
+  /* Dragging is off while the model holds still for reduced motion, so the hint is not shown then. */
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     :global(.js) .hint {
       display: block;
     }

@@ -71,6 +71,14 @@ const clip = CLIPS[name];
     opacity: 1;
     transform: scale(1.02);
   }
+  /* On the clip a page opens on, the caption and control arrive after the picture, not before it. */
+  :global(.js) .clip.lead .bar {
+    opacity: 0;
+    transition: opacity 600ms var(--ease) 400ms;
+  }
+  :global(.js) .clip.lead.lit .bar {
+    opacity: 1;
+  }
   .bar {
     position: absolute;
     left: 0;

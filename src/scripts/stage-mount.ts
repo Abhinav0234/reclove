@@ -69,7 +69,12 @@ async function mount(box: HTMLElement) {
   new IntersectionObserver(([entry]) => live.setVisible(entry.isIntersecting)).observe(box);
 
   let paused = false;
-  pause.hidden = false;
+  // With motion reduced the system holds the model still: there is nothing to pause, so the control is not offered.
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  pause.hidden = reduced.matches;
+  reduced.addEventListener('change', (event) => {
+    pause.hidden = event.matches;
+  });
   pause.addEventListener('click', () => {
     paused = !paused;
     live.setPaused(paused);
