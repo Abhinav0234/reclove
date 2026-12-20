@@ -11,8 +11,6 @@ import { CONTACT_EMAIL, CONTACT_HREF } from '../config/site';
 
 const ways = [
   { name: 'Everyone is a member of technical staff.', text: 'One title, whatever the work: models, robots, hardware or operations.' },
-  { name: 'We close our own loop.', text: 'Look, act, look again. When we are wrong, we say so and correct it in public.' },
-  { name: 'We show the run.', text: 'Uncut video at 1x speed, with stated conditions and the failures left in.' },
   { name: 'We claim what we have measured.', text: 'Until results exist, we say what we intend and nothing more.' },
 ];
 ---
@@ -31,10 +29,9 @@ const ways = [
     <div class="wrap split">
       <h2 id="company-title" class="h1 words"><Words text="The company" /></h2>
       <div class="prose reveal">
-        <p class="lede">Most robot models are built to predict the next move. Clove builds models to finish the task. We call them execution models.</p>
-        <p class="muted">They take in video and put out robot actions in real time, then look at what happened and act again. That closed loop is what lets a robot keep going, recover from a slip, and complete the work.</p>
-        <p class="muted">They are designed to run on any robot body with minimal fine-tuning. Our hardware wing, Total Kinematics, builds our own robots for the home and for space. Our security wing, Wiresharks, is responsible for the security of the models, the robots and the networks they run on.</p>
-        <p class="muted">Clove is at the research stage. We have published no results yet.</p>
+        <p class="lede">Most robot models predict the next move. Clove builds models that finish the task: execution models.</p>
+        <p class="muted">They see, act, check what happened and act again, on any robot body. Total Kinematics builds our own robots. Wiresharks secures the models, the robots and their networks.</p>
+        <p class="muted">We are at the research stage, with no results published yet.</p>
       </div>
     </div>
   </section>
@@ -60,7 +57,7 @@ const ways = [
       <div class="wings">
         <article class="reveal">
           <h3 class="h2">Execution models</h3>
-          <p class="muted">The mind. One model family that takes in video and puts out robot actions, in a closed loop, until the task is finished.</p>
+          <p class="muted">The mind. One model family: video in, robot actions out, until the task is finished.</p>
           <a class="link" href="/models/">Execution models <Arrow /></a>
         </article>
         <article class="reveal" style="--d:80ms">
@@ -70,7 +67,7 @@ const ways = [
         </article>
         <article class="reveal" style="--d:160ms">
           <h3 class="h2"><WiresharksMark />Wiresharks</h3>
-          <p class="muted">The shield. Wiresharks builds Raptor, an autonomous cybersecurity agent, and Talon-1, the open-weight model that powers it.</p>
+          <p class="muted">The shield. Wiresharks builds Raptor, an autonomous security agent, and Talon-1, the model behind it.</p>
           <a class="link" href="https://wiresharks.tech" rel="noopener">wiresharks.tech <Arrow out /></a>
         </article>
       </div>

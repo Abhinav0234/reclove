@@ -17,7 +17,7 @@ const [tk, wiresharks, banu] = COMPANIES;
   ogAlt="The companies of Clove Robotics."
 >
   <PageHead title="Companies">
-    <p>Three companies work under Clove Robotics. Each keeps its own name and its own site.</p>
+    <p>Three companies work under Clove Robotics.</p>
   </PageHead>
 
   <section class="list" aria-label="Companies">
@@ -28,9 +28,7 @@ const [tk, wiresharks, banu] = COMPANIES;
           <TKLockup size={44} />
         </div>
         <div class="about reveal" style="--d:80ms">
-          <p class="lede">Clove’s hardware wing. Total Kinematics designs and builds the robots: humanoids, hands and the instruments around them.</p>
-          <p class="muted">Its platforms are in design and simulation. Clove’s execution models are designed to run on them, and on robots from other makers.</p>
-          <div class="links">
+          <p class="lede">Clove’s hardware wing. Total Kinematics designs and builds the robots: humanoids, hands and the instruments around them.</p>          <div class="links">
             <a class="link" href="/total-kinematics/">See the platforms <Arrow /></a>
             <a class="link" href={tk.href} rel="noopener">{tk.site} <Arrow out /></a>
           </div>
@@ -42,8 +40,7 @@ const [tk, wiresharks, banu] = COMPANIES;
           <h2 id="ws-name" class="h1 name"><WiresharksMark />{wiresharks.name}</h2>
         </div>
         <div class="about reveal" style="--d:80ms">
-          <p class="lede">Clove’s security wing. Wiresharks builds Raptor, an autonomous cybersecurity agent, and Talon-1, the open-weight model that powers it.</p>
-          <p class="muted">It is responsible for the security of Clove’s models, robots and the networks they run on.</p>
+          <p class="lede">Clove’s security wing. Wiresharks secures Clove’s models, robots and networks, and builds Raptor, an autonomous security agent, and Talon-1, the model behind it.</p>
           <div class="links">
             <a class="link" href={wiresharks.href} rel="noopener">{wiresharks.site} <Arrow out /></a>
           </div>
@@ -55,7 +52,7 @@ const [tk, wiresharks, banu] = COMPANIES;
           <h2 id="banu-name" class="h1 name">{banu.name}</h2>
         </div>
         <div class="about reveal" style="--d:80ms">
-          <p class="lede">banû builds ruggedized sensor arrays and edge-computing platforms for structural firefighting, tactical search operations and hazardous zone mapping.</p>
+          <p class="lede">banû builds sensor arrays and edge computing for firefighting, search and hazardous-zone mapping.</p>
           <div class="links">
             <a class="link" href={banu.href} rel="noopener">{banu.site} <Arrow out /></a>
           </div>

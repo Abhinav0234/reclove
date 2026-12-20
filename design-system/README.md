@@ -35,6 +35,7 @@ Rules:
 - No gradients, glows, shadows, outlines or 3D. Flat colour only.
 - Do not rebuild the lockup: keep the mark-to-wordmark size and gap, and never place the Setpoint-"o" wordmark beside the mark.
 - No clover, leaf or petal shapes anywhere in the identity, and no green. They read as "Clover".
+- The public brand kit is cloverobots.com/brand/. `npm run brandkit` rebuilds its PNGs, colour JSON and zip from the logo SVGs and `tokens.json`; run it after changing either.
 
 ## Colour
 

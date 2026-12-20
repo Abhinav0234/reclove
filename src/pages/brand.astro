@@ -1,0 +1,377 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import Words from '../components/Words.astro';
+import Arrow from '../components/Arrow.astro';
+import { CONTACT_EMAIL, CONTACT_HREF } from '../config/site';
+
+const base = '/brand/clove';
+const logos = [
+  { kind: 'Lockup', file: 'lockup', use: 'The default logo.' },
+  { kind: 'Wordmark', file: 'wordmark', use: 'Only where the mark is not nearby.' },
+  { kind: 'Mark', file: 'mark', use: 'Avatars, favicons and small spaces.' },
+];
+const grounds = [
+  { id: 'light', name: 'On light', variant: 'ink' },
+  { id: 'dark', name: 'On dark', variant: 'paper' },
+];
+const swatches = [
+  { name: 'Paper', hex: '#F5F2EC', role: 'Page background' },
+  { name: 'Bone', hex: '#FBFAF7', role: 'Cards and panels' },
+  { name: 'Ink', hex: '#14171A', role: 'Text and the dark theme' },
+  { name: 'Graphite', hex: '#22262A', role: 'Panels on Ink' },
+  { name: 'Clove', hex: '#5A3323', role: 'The brand colour' },
+  { name: 'Clove Soft', hex: '#E9DDD3', role: 'Tinted fields' },
+  { name: 'Slate', hex: '#565C62', role: 'Secondary text' },
+  { name: 'Signal Orange', hex: '#FF5A1F', role: 'One live element per view' },
+];
+const rules = [
+  'Leave clear space of twice the ring’s thickness on every side.',
+  'Keep the mark at 16px or more, and the standalone wordmark at 28px tall or more.',
+  'Use the files. Never retype the name in a font.',
+  'Do not recolour, rotate, stretch or outline the logo, or add shadows or glows.',
+];
+---
+
+<Layout
+  title="Brand · Clove Robotics"
+  description="The Clove Robotics brand kit: logos in SVG and PNG, colours and type."
+  og="brand"
+  ogAlt="The Clove Robotics brand kit."
+>
+  <PageHead title="Brand">
+    <p>Logos, colours and type for writing about Clove Robotics.</p>
+    <div class="links">
+      <a class="btn btn-solid" href="/brand/clove-brand-kit.zip" download>Download the kit <span class="size">ZIP, 650 KB</span></a>
+      <a class="btn btn-quiet" href="/brand/clove-colors.json" download>Colour tokens (JSON)</a>
+    </div>
+  </PageHead>
+
+  <section class="section" id="logo" aria-labelledby="logo-title">
+    <div class="wrap">
+      <div class="split">
+        <h2 id="logo-title" class="h1 words"><Words text="Logo" /></h2>
+        <p class="lede reveal">The mark is the Setpoint: a loop closed by a square. Each file comes in SVG and PNG.</p>
+      </div>
+      <!-- A brand kit shows the logo files as they are, orange square included. data-specimen keeps
+           them out of the one-orange-per-view count; data-signal keeps the progress line ink. -->
+      <ul class="logos" data-specimen data-signal>
+        {
+          logos.map((logo) =>
+            grounds.map((ground) => {
+              const name = `clove-${logo.file}-${ground.variant}`;
+              return (
+                <li class={`tile reveal ${ground.id}`}>
+                  <div class="art">
+                    <img class={logo.file} src={`${base}/${name}.svg`} alt={`Clove ${logo.kind.toLowerCase()}, ${ground.name.toLowerCase()}`} loading="lazy" />
+                  </div>
+                  <div class="meta">
+                    <p>
+                      <span class="kind">{logo.kind}</span> <span class="muted">{ground.name}</span>
+                    </p>
+                    <p class="files">
+                      <a href={`${base}/${name}.svg`} download aria-label={`${logo.kind} ${ground.name.toLowerCase()}, SVG`}>SVG</a>
+                      <a href={`${base}/png/${name}.png`} download aria-label={`${logo.kind} ${ground.name.toLowerCase()}, PNG`}>PNG</a>
+                    </p>
+                  </div>
+                </li>
+              );
+            }),
+          )
+        }
+      </ul>
+      <dl class="uses reveal">
+        {logos.map((logo) => <div><dt>{logo.kind}</dt><dd class="muted">{logo.use}</dd></div>)}
+        <div><dt>One colour</dt><dd class="muted">For one-ink print, engraving and anything under 24px. In the kit.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section raised" id="usage" aria-labelledby="usage-title">
+    <div class="wrap split">
+      <h2 id="usage-title" class="h1 words"><Words text="Using the logo" /></h2>
+      <ol class="rules">
+        {rules.map((rule, i) => <li class="reveal" style={`--d:${i * 50}ms`}>{rule}</li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="colour" aria-labelledby="colour-title">
+    <div class="wrap">
+      <div class="split">
+        <h2 id="colour-title" class="h1 words"><Words text="Colour" /></h2>
+        <p class="lede reveal">Warm neutrals do most of the work. Signal Orange marks one thing at a time. Select a swatch to copy its hex.</p>
+      </div>
+      <ul class="swatches" data-specimen data-signal>
+        {
+          swatches.map((s, i) => (
+            <li class="reveal" style={`--d:${i * 40}ms`}>
+              <button class="swatch" type="button" data-hex={s.hex} aria-label={`Copy ${s.name}, ${s.hex}`}>
+                <span class="chip" style={`background:${s.hex}`} />
+                <span class="name">{s.name}</span>
+                <span class="hex">{s.hex}</span>
+                <span class="role muted small">{s.role}</span>
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="sr-only" aria-live="polite" data-copied></p>
+    </div>
+  </section>
+
+  <section class="section raised" id="type" aria-labelledby="type-title">
+    <div class="wrap">
+      <div class="split">
+        <h2 id="type-title" class="h1 words"><Words text="Type" /></h2>
+        <p class="lede reveal">Two open-source families, both free on Google Fonts.</p>
+      </div>
+      <div class="faces">
+        <div class="face reveal">
+          <p class="sample sans">Aa</p>
+          <p class="h3">Instrument Sans</p>
+          <p class="muted">400, 500, 600. Everything people read.</p>
+        </div>
+        <div class="face reveal" style="--d:60ms">
+          <p class="sample mono">Aa</p>
+          <p class="h3">IBM Plex Mono</p>
+          <p class="muted">400, 500. Units, labels, versions and code.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="name" aria-labelledby="name-title">
+    <div class="wrap split">
+      <h2 id="name-title" class="h1 words"><Words text="The name" /></h2>
+      <div class="prose reveal">
+        <p class="lede">Write Clove Robotics at first mention, then Clove.</p>
+        <p class="muted">The model architecture is CLoVE, with a lowercase o.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section press" data-theme="dark" id="press" aria-labelledby="press-title">
+    <div class="wrap split">
+      <h2 id="press-title" class="h1 words"><Words text="Press" /></h2>
+      <div class="reveal">
+        <p class="lede">For interviews, images or anything not in the kit, write to us.</p>
+        <div class="links">
+          <a class="btn btn-solid" href={CONTACT_HREF}>{CONTACT_EMAIL} <Arrow out /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const status = document.querySelector<HTMLElement>('[data-copied]');
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.swatch')) {
+    button.addEventListener('click', async () => {
+      const hex = button.dataset.hex ?? '';
+      try {
+        await navigator.clipboard.writeText(hex);
+      } catch {
+        return; // No clipboard access: the hex is printed on the swatch to copy by hand.
+      }
+      for (const other of document.querySelectorAll('.swatch.copied')) other.classList.remove('copied');
+      button.classList.add('copied');
+      if (status) status.textContent = `Copied ${hex}`;
+    });
+  }
+</script>
+
+<style>
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-5);
+    align-items: start;
+  }
+  .split > :last-child {
+    max-width: 60ch;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: var(--space-4);
+  }
+  .size {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    opacity: 0.7;
+  }
+  .logos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+  .tile {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-1);
+    overflow: hidden;
+  }
+  .art {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    padding: var(--space-5);
+  }
+  .light .art {
+    background: #f5f2ec;
+  }
+  .dark .art {
+    background: #14171a;
+  }
+  .art img {
+    width: auto;
+    max-width: 100%;
+  }
+  .art .lockup {
+    height: clamp(40px, 6vw, 72px);
+  }
+  .art .wordmark {
+    height: clamp(48px, 7vw, 88px);
+  }
+  .art .mark {
+    height: clamp(56px, 8vw, 104px);
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px var(--space-3);
+    padding: 14px var(--space-3);
+    border-top: 1px solid var(--line);
+    background: var(--surface-raised);
+  }
+  .kind {
+    font-weight: 500;
+  }
+  .files {
+    display: flex;
+    gap: 6px;
+  }
+  .files a {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-full);
+  }
+  .files a:hover {
+    border-color: var(--ink);
+  }
+  .uses {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-5);
+  }
+  .uses dt {
+    font-weight: 500;
+  }
+  .uses dd {
+    margin: 4px 0 0;
+  }
+  .rules {
+    counter-reset: rule;
+  }
+  .rules li {
+    counter-increment: rule;
+    display: grid;
+    grid-template-columns: 2.5ch minmax(0, 1fr);
+    gap: var(--space-2);
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--line);
+  }
+  .rules li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .rules li::before {
+    content: counter(rule);
+    font-family: var(--font-mono);
+    color: var(--ink-muted);
+  }
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+  .swatch {
+    display: grid;
+    width: 100%;
+    gap: 2px;
+    padding: 0 0 var(--space-3);
+    text-align: left;
+    cursor: copy;
+    border-radius: var(--radius-1);
+  }
+  .chip {
+    display: block;
+    aspect-ratio: 4 / 3;
+    margin-bottom: var(--space-2);
+    border-radius: var(--radius-1);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .name {
+    font-weight: 500;
+  }
+  .hex {
+    font-family: var(--font-mono);
+    font-size: 14px;
+  }
+  .swatch.copied .hex::after {
+    content: ' · copied';
+    color: var(--ink-muted);
+  }
+  .faces {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-5);
+  }
+  .face {
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--line);
+  }
+  .sample {
+    font-size: clamp(72px, 10vw, 140px);
+    line-height: 1;
+    margin-bottom: var(--space-3);
+  }
+  .sample.sans {
+    font-family: var(--font-sans);
+    font-weight: 600;
+  }
+  .sample.mono {
+    font-family: var(--font-mono);
+    font-weight: 500;
+  }
+  .face .muted {
+    margin-top: 4px;
+  }
+  .prose p + p {
+    margin-top: var(--space-3);
+  }
+  @media (max-width: 900px) {
+    .split {
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+    .uses,
+    .swatches {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 620px) {
+    .logos,
+    .faces {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

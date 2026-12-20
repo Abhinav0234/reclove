@@ -43,7 +43,7 @@ import { PRINCIPLES, TAGLINE } from '../config/site';
       <div class="under">
         <div class="reveal">
           <p class="lede">Clove’s models are designed to run on robots from any manufacturer, with minimal fine-tuning for each new body.</p>
-          <p class="muted gap">Total Kinematics platforms are one body among several. This is a design goal. We have published no results on any body yet.</p>
+          <p class="muted gap">This is a design goal. We have no results on any body yet.</p>
         </div>
       </div>
       <div class="reveal diagram">
@@ -80,35 +80,29 @@ import { PRINCIPLES, TAGLINE } from '../config/site';
     <div class="wrap">
       <h2 id="pairing-title" class="statement words"><Words text="From the kitchen to orbit." /></h2>
       <div class="under">
-        <p class="lede reveal">The same laws hold in a kitchen and in orbit. Clove builds one loop for both and holds it to one standard: the task is finished.</p>
+        <p class="lede reveal">One loop for both, held to one standard: the task is finished.</p>
       </div>
       <div class="pair">
         <article class="place home field-clove reveal">
           <RingCrop class="ring" ring="#f5f2ec" square="#f5f2ec" />
           <div class="place-copy">
             <h3 class="h2">For the home</h3>
-            <p>A cleared table. A loaded dishwasher. Folded laundry. The chore counts when it is complete.</p>
-            <p class="small note">We have no home footage yet. Our first runs will be shown here uncut, at 1x speed.</p>
-          </div>
+            <p>A cleared table. A loaded dishwasher. Folded laundry.</p>          </div>
         </article>
         <article class="place space reveal" data-theme="dark" style="--d:80ms">
           <Clip name="grasp" fill />
           <div class="place-copy">
             <h3 class="h2">For space</h3>
-            <p>Capture, inspection and repair. Long tasks, where a slip must be recovered and the work completed.</p>
+            <p>Capture, inspection and repair: long tasks where a slip has to be recovered.</p>
           </div>
         </article>
-      </div>
-      <p class="small muted credit reveal">The footage is NASA’s, of NASA and partner hardware. It does not show a Clove robot or a Clove result.</p>
-    </div>
+      </div>    </div>
   </section>
 
   <section class="section raised" id="companies" aria-labelledby="companies-title">
     <div class="wrap">
       <div class="band-head">
-        <h2 id="companies-title" class="statement words"><Words text="Companies" /></h2>
-        <p class="lede muted reveal">Each keeps its own name and its own site.</p>
-      </div>
+        <h2 id="companies-title" class="statement words"><Words text="Companies" /></h2>      </div>
       <Companies />
       <a class="link more reveal" href="/companies/">About the companies <Arrow /></a>
     </div>
@@ -120,7 +114,7 @@ import { PRINCIPLES, TAGLINE } from '../config/site';
       <ul class="index">
         <li class="reveal">
           <h3 class="h3">Research</h3>
-          <p class="muted">Clove’s execution models are in research. We have no results to show, so this site shows none.</p>
+          <p class="muted">In research. No results published yet.</p>
           <a class="link" href="/models/#measures">What we will measure <Arrow /></a>
         </li>
         <li class="reveal" style="--d:60ms">
@@ -130,7 +124,7 @@ import { PRINCIPLES, TAGLINE } from '../config/site';
         </li>
         <li class="reveal" style="--d:120ms">
           <h3 class="h3">Careers</h3>
-          <p class="muted">Clove is hiring builders across machine learning, robotics, hardware and operations.</p>
+          <p class="muted">Hiring across machine learning, robotics, hardware and operations.</p>
           <a class="link" href="/careers/">Work at Clove <Arrow /></a>
         </li>
       </ul>
@@ -293,10 +287,6 @@ import { PRINCIPLES, TAGLINE } from '../config/site';
     width: 78%;
     max-width: none;
   }
-  .place-copy .note {
-    margin-top: var(--space-3);
-    color: var(--ink-muted);
-  }
   /* The clip's caption sits at the foot of the panel; the copy keeps the head. */
   .space::after {
     content: '';
@@ -306,9 +296,6 @@ import { PRINCIPLES, TAGLINE } from '../config/site';
     background: linear-gradient(to bottom, rgb(20 23 26 / 0.78), rgb(20 23 26 / 0));
     pointer-events: none;
   }
-  .credit {
-    margin-top: var(--space-3);
-  }
 
   .band-head {
     display: grid;
@@ -316,9 +303,6 @@ import { PRINCIPLES, TAGLINE } from '../config/site';
     gap: var(--space-5);
     align-items: end;
     margin-bottom: var(--space-5);
-  }
-  .band-head .lede {
-    max-width: 40ch;
   }
   .more {
     margin-top: var(--space-4);

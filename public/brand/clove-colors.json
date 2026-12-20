@@ -1,0 +1,69 @@
+{
+  "name": "Clove Robotics colour tokens",
+  "themes": {
+    "light": "Paper",
+    "dark": "Ink"
+  },
+  "tokens": {
+    "surface": {
+      "light": "#f5f2ec",
+      "dark": "#14171a",
+      "usage": "Page background. Paper in the light theme, Ink in the dark theme."
+    },
+    "surface-raised": {
+      "light": "#fbfaf7",
+      "dark": "#22262a",
+      "usage": "Cards, panels and table headers that sit on surface. Bone in light, Graphite in dark."
+    },
+    "ink": {
+      "light": "#14171a",
+      "dark": "#f5f2ec",
+      "usage": "Primary text and the logo on surface, surface-raised and clove-soft (13:1 or better in both themes)."
+    },
+    "ink-muted": {
+      "light": "#565c62",
+      "dark": "#a9aeb3",
+      "usage": "Secondary text, captions and units on surface, surface-raised and clove-soft (5:1 or better in both themes). Slate in light, Fog in dark."
+    },
+    "line": {
+      "light": "#d8d3c8",
+      "dark": "#3a3f44",
+      "usage": "Hairlines, grid lines and dividers. Never text, never a control border on its own."
+    },
+    "clove": {
+      "light": "#5a3323",
+      "dark": "#d7a285",
+      "usage": "The brand colour. Section fields, editorial headings, packaging, the logo on Paper. Text-safe on surface and surface-raised in both themes (6.8:1 or better). Never a status colour."
+    },
+    "clove-soft": {
+      "light": "#e9ddd3",
+      "dark": "#3b2a22",
+      "usage": "Quiet tinted field behind a callout or a home-product section. Takes ink, ink-muted or clove text."
+    },
+    "on-clove": {
+      "light": "#f5f2ec",
+      "dark": "#14171a",
+      "usage": "Text and the logo on a clove fill (9.7:1 light, 8:1 dark)."
+    },
+    "signal": {
+      "light": "#ff5a1f",
+      "dark": "#ff5a1f",
+      "usage": "Signal Orange: the one live element per view, such as the setpoint node in a loop diagram or the active state. Graphics and fills only on Paper (2.8:1, never text there). On Ink it may be text (5.8:1)."
+    },
+    "signal-text": {
+      "light": "#b23a0c",
+      "dark": "#ff7a45",
+      "usage": "Signal as text or a link on surface and surface-raised (5.4:1 light, 7:1 dark). Not on clove-soft in the light theme (4.49:1)."
+    },
+    "on-signal": {
+      "light": "#14171a",
+      "dark": "#14171a",
+      "usage": "Text on a signal fill (5.8:1). Never Paper on signal."
+    },
+    "focus-ring": {
+      "light": "#14171a",
+      "dark": "#f5f2ec",
+      "usage": "Keyboard focus: a solid 2px ring at 2px offset, over 13:1 on surface and surface-raised in both themes."
+    }
+  }
+}

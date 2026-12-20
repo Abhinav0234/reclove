@@ -120,7 +120,7 @@ async function checkPage(path, viewport, reduced) {
   for (const href of info.links) {
     const u = new URL(href);
     if (u.origin !== new URL(base).origin) continue;
-    if (/\.(pdf|mp4|jpg|png|svg|zip)$/.test(u.pathname)) { assets.add(u.pathname); continue; }
+    if (/\.(pdf|mp4|jpg|png|svg|zip|json)$/.test(u.pathname)) { assets.add(u.pathname); continue; }
     if (!seen.has(u.pathname)) { seen.add(u.pathname); queue.push(u.pathname); }
   }
   await ctx.close();

@@ -39,14 +39,14 @@ export const COMPANIES = [
   {
     id: 'wiresharks',
     name: 'Wiresharks',
-    what: 'Clove’s security wing. Raptor, the autonomous cybersecurity agent, and Talon-1, the open-weight model that powers it.',
+    what: 'Clove’s security wing. It builds Raptor, an autonomous security agent, and Talon-1, the model behind it.',
     href: 'https://wiresharks.tech',
     site: 'wiresharks.tech',
   },
   {
     id: 'banu',
     name: 'banû',
-    what: 'Ruggedized sensor arrays and edge-computing platforms for structural firefighting, tactical search operations and hazardous zone mapping.',
+    what: 'Sensor arrays and edge computing for firefighting, search and hazardous-zone mapping.',
     href: 'https://buildbanu.vercel.app',
     site: 'buildbanu.vercel.app',
   },

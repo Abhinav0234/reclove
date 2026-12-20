@@ -9,7 +9,7 @@ const measures = [
   {
     name: 'Completion',
     ask: 'Did the task get finished?',
-    text: 'A run counts only when the whole task is complete. We will report completion as a count over trials, with the percentage beside it.',
+    text: 'A run counts only when the whole task is done. We will report successes over trials, with the percentage.',
   },
   {
     name: 'Recoveries',
@@ -60,8 +60,8 @@ const intents = ['We measure robots by what they finish.', 'Built to run on robo
       <h2 id="what-title" class="h1 words"><Words text="Built to finish the task." /></h2>
       <div class="prose reveal">
         <p class="lede">Most robot models are built to predict the next move. Clove Robotics builds models to finish the task. We call them execution models.</p>
-        <p class="muted">The model watches what its last move did, then picks the next one. That closed loop is what lets a robot keep going, recover from a slip, and complete the work.</p>
-        <p class="muted">One model family is designed to work across any manufacturer’s robots, in homes and in space.</p>
+        <p class="muted">It watches what its last move did, then picks the next. That closed loop lets a robot recover from a slip and finish the work.</p>
+        <p class="muted">One model family, designed for any maker’s robots, at home and in space.</p>
       </div>
     </div>
   </section>
@@ -85,7 +85,7 @@ const intents = ['We measure robots by what they finish.', 'Built to run on robo
     <div class="wrap">
       <div class="split">
         <h2 id="loop-title" class="h1 words"><Words text="How the loop works" /></h2>
-        <p class="lede reveal">Four steps, drawn closed. The loop returns to its start until the goal is met.</p>
+        <p class="lede reveal">Four steps. The loop repeats until the goal is met.</p>
       </div>
       <div class="block reveal">
         <LoopDiagram id="models-loop" />
@@ -97,7 +97,7 @@ const intents = ['We measure robots by what they finish.', 'Built to run on robo
     <div class="wrap">
       <div class="split">
         <h2 id="measures-title" class="h1 words"><Words text="What Clove measures" /></h2>
-        <p class="lede reveal">Three questions about a run. Each one asks about the finished task.</p>
+        <p class="lede reveal">Three questions, each about the finished task.</p>
       </div>
       <ol class="measures">
         {
@@ -127,9 +127,8 @@ const intents = ['We measure robots by what they finish.', 'Built to run on robo
     <div class="wrap split">
       <h2 id="status-title" class="h1 words"><Words text="Research stage. No results yet." /></h2>
       <div class="prose reveal">
-        <p class="lede">Clove’s execution models are in research. We have not published a result, a benchmark or a run.</p>
+        <p class="lede">We have not published a result, a benchmark or a run.</p>
         <p class="muted">When we do, it will be uncut video at 1x speed, with stated conditions and failures included.</p>
-        <p class="muted">The robots will be our own, built by Total Kinematics, and robots from other makers. The model is not tied to one body.</p>
         <div class="links">
           <a class="btn btn-solid" href="/total-kinematics/">Total Kinematics <Arrow /></a>
           <a class="btn btn-quiet" href="/about/">About Clove</a>

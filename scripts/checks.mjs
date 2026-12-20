@@ -4,7 +4,7 @@
 import { launch } from './browser.mjs';
 
 const base = (process.argv[2] ?? 'http://localhost:4173/').replace(/\/$/, '');
-const paths = ['/', '/models/', '/total-kinematics/', '/companies/', '/about/', '/careers/', '/no-such-page/'];
+const paths = ['/', '/models/', '/total-kinematics/', '/companies/', '/about/', '/careers/', '/brand/', '/no-such-page/'];
 const desktop = { width: 1440, height: 900 };
 const phone = { width: 390, height: 844 };
 const browser = await launch();
@@ -250,8 +250,11 @@ await check('one Signal Orange element in view at a time, on every page and both
           window.scrollTo(0, y);
           // Let the page's own scroll handlers draw this position before reading it.
           await frame();
-          const marked = [...document.querySelectorAll(logos)];
+          // The brand kit's specimens show logo files and swatches as they are; the rule is for the rest of the page.
+          const specimen = (el) => el.closest('[data-specimen]');
+          const marked = [...document.querySelectorAll(logos)].filter((el) => !specimen(el));
           for (const el of document.querySelectorAll('main *, footer *, header *, aside *')) {
+            if (specimen(el)) continue;
             const style = getComputedStyle(el);
             if (style.backgroundColor === orange || style.fill === orange || style.color === orange || style.borderTopColor === orange) marked.push(el);
           }
