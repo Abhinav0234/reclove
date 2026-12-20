@@ -11,7 +11,7 @@ import sans600 from '@fontsource/instrument-sans/files/instrument-sans-latin-600
 import Announce from '../components/Announce.astro';
 import Masthead from '../components/Masthead.astro';
 import Footer from '../components/Footer.astro';
-import { SITE_NAME } from '../config/site';
+import { SITE_NAME, withBase } from '../config/site';
 
 interface Props {
   title: string;
@@ -26,7 +26,7 @@ interface Props {
 
 const { title, description, og, ogAlt, tone = 'light', noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const image = new URL(`/og/${og}.png`, Astro.site);
+const image = new URL(withBase(`/og/${og}.png`), Astro.site);
 ---
 
 <!doctype html>
@@ -37,8 +37,8 @@ const image = new URL(`/og/${og}.png`, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="180x180" href={withBase('/apple-touch-icon.png')} />
     <meta name="theme-color" content={tone === 'dark' ? '#14171a' : '#f5f2ec'} />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:type" content="website" />

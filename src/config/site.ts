@@ -1,5 +1,8 @@
 /** The one place the site's name, contact address and navigation are set. */
 
+const BASE_URL = import.meta.env.BASE_URL;
+export const withBase = (path: string) => `${BASE_URL}${path.replace(/^\/+/, '')}`;
+
 export const SITE_NAME = 'Clove Robotics';
 export const TAGLINE = 'Vision. Action. Execution.';
 export const DESCRIPTOR = 'Clove Robotics develops execution models and robots for the home and space.';
@@ -10,11 +13,11 @@ export const CONTACT_EMAIL = 'hello@cloverobots.com';
 export const CONTACT_HREF = `mailto:${CONTACT_EMAIL}`;
 
 export const NAV = [
-  { href: '/models/', label: 'Models' },
-  { href: '/total-kinematics/', label: 'Total Kinematics' },
-  { href: '/companies/', label: 'Companies' },
-  { href: '/about/', label: 'About' },
-  { href: '/careers/', label: 'Careers' },
+  { href: withBase('/models/'), label: 'Models' },
+  { href: withBase('/total-kinematics/'), label: 'Total Kinematics' },
+  { href: withBase('/companies/'), label: 'Companies' },
+  { href: withBase('/about/'), label: 'About' },
+  { href: withBase('/careers/'), label: 'Careers' },
 ] as const;
 
 /** The one line of news in the bar above the title bar. */
@@ -23,7 +26,7 @@ export const ANNOUNCE = {
   /** The same news, short enough for a phone's width. */
   short: 'Three companies join Clove.',
   link: 'Companies',
-  href: '/companies/',
+  href: withBase('/companies/'),
 } as const;
 
 

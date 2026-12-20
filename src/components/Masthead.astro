@@ -1,6 +1,6 @@
 ---
 import Arrow from './Arrow.astro';
-import { CONTACT_HREF, NAV } from '../config/site';
+import { CONTACT_HREF, NAV, withBase } from '../config/site';
 
 interface Props {
   /** The ground the bar starts over, before the script reads it from the page. */
@@ -10,12 +10,12 @@ const { tone = 'light' } = Astro.props;
 const here = Astro.url.pathname;
 ---
 
-<header class:list={['masthead', { landing: here === '/' }]} data-masthead>
+<header class:list={['masthead', { landing: here === withBase('/') }]} data-masthead>
   <div class="masthead-bar" data-bar data-theme={tone}>
-    <a class="brand" href="/" aria-label="Clove Robotics home">
+    <a class="brand" href={withBase('/')} aria-label="Clove Robotics home">
       <!-- The one-colour lockup stays legible at the floating bar’s compact size. -->
-      <img class="logo on-light" src="/brand/clove/clove-lockup-ink-mono.svg" alt="" width="92" height="28" />
-      <img class="logo on-dark" src="/brand/clove/clove-lockup-paper-mono.svg" alt="" width="92" height="28" />
+      <img class="logo on-light" src={withBase('/brand/clove/clove-lockup-ink-mono.svg')} alt="" width="92" height="28" />
+      <img class="logo on-dark" src={withBase('/brand/clove/clove-lockup-paper-mono.svg')} alt="" width="92" height="28" />
     </a>
     <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
       <svg viewBox="0 0 20 20" aria-hidden="true">

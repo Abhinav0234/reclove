@@ -4,6 +4,7 @@ import PageHead from '../components/PageHead.astro';
 import Words from '../components/Words.astro';
 import Arrow from '../components/Arrow.astro';
 import LoopDiagram from '../components/LoopDiagram.astro';
+import { withBase } from '../config/site';
 
 const measures = [
   {
@@ -117,8 +118,8 @@ const status = [
         <p class="lede">For each result, we’ll identify the robot, the number of trials and the criteria for success.</p>
         <p class="muted">We’ll show uncut runs at 1x speed, including failed attempts.</p>
         <div class="links">
-          <a class="btn btn-solid" href="/total-kinematics/">Total Kinematics <Arrow /></a>
-          <a class="btn btn-quiet" href="/about/">About Clove</a>
+          <a class="btn btn-solid" href={withBase('/total-kinematics/')}>Total Kinematics <Arrow /></a>
+          <a class="btn btn-quiet" href={withBase('/about/')}>About Clove</a>
         </div>
       </div>
     </div>

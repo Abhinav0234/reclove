@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../config/site';
+
 /** The Total Kinematics logo (design-system TKLockup). On Clove's own site it shows without the endorsement
  * line: "a Clove company" belongs on the companies' own sites. `ground` picks the logo file: the reverse file
  * carries its own #15171C block, so it goes straight on Ink and never on a raised card. */
@@ -12,7 +14,7 @@ const file = ground === 'dark' ? 'total-kinematics-horizontal-reverse' : 'total-
 const width = Math.round((size * 3218.6) / 597.1);
 ---
 
-<img class="tk-lockup" src={`/brand/tk/${file}.svg`} alt="Total Kinematics" width={width} height={size} style={`--size:${size}px`} />
+<img class="tk-lockup" src={withBase(`/brand/tk/${file}.svg`)} alt="Total Kinematics" width={width} height={size} style={`--size:${size}px`} />
 
 <style>
   img {

@@ -7,7 +7,7 @@ import Principles from '../components/Principles.astro';
 import RingCrop from '../components/RingCrop.astro';
 import TKLockup from '../components/TKLockup.astro';
 import WiresharksMark from '../components/WiresharksMark.astro';
-import { CONTACT_EMAIL, CONTACT_HREF } from '../config/site';
+import { CONTACT_EMAIL, CONTACT_HREF, withBase } from '../config/site';
 
 const ways = [
   { name: 'One title across disciplines.', text: 'Everyone at Clove is a member of technical staff, from machine learning to operations.' },
@@ -57,12 +57,12 @@ const ways = [
         <article class="reveal">
           <h3 class="h2">Execution models</h3>
           <p class="muted">We design models that translate video into robot actions across different types of hardware.</p>
-          <a class="link" href="/models/">Execution models <Arrow /></a>
+          <a class="link" href={withBase('/models/')}>Execution models <Arrow /></a>
         </article>
         <article class="reveal" style="--d:80ms">
           <TKLockup size={40} />
           <p class="muted">Total Kinematics designs robots and the equipment used to control them.</p>
-          <a class="link" href="/total-kinematics/">Total Kinematics <Arrow /></a>
+          <a class="link" href={withBase('/total-kinematics/')}>Total Kinematics <Arrow /></a>
         </article>
         <article class="reveal" style="--d:160ms">
           <h3 class="h2"><WiresharksMark />Wiresharks</h3>
@@ -103,7 +103,7 @@ const ways = [
         <p class="lede">Reach us about research, partnerships, press or careers.</p>
         <div class="links">
           <a class="btn btn-solid" href={CONTACT_HREF}>{CONTACT_EMAIL} <Arrow out /></a>
-          <a class="btn btn-quiet" href="/careers/">Careers</a>
+          <a class="btn btn-quiet" href={withBase('/careers/')}>Careers</a>
         </div>
       </div>
     </div>

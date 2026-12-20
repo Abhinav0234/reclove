@@ -9,7 +9,7 @@ import Companies from '../components/Companies.astro';
 import RingCrop from '../components/RingCrop.astro';
 import Stage from '../components/Stage.astro';
 import TKLockup from '../components/TKLockup.astro';
-import { DESCRIPTOR, PRINCIPLES, TAGLINE } from '../config/site';
+import { DESCRIPTOR, PRINCIPLES, TAGLINE, withBase } from '../config/site';
 ---
 
 <Layout
@@ -19,7 +19,7 @@ import { DESCRIPTOR, PRINCIPLES, TAGLINE } from '../config/site';
   og="home"
   ogAlt="Clove Robotics. Vision. Action. Execution."
 >
-  <link slot="head" rel="preload" as="image" href="/media/flight.webp" type="image/webp" fetchpriority="high" />
+  <link slot="head" rel="preload" as="image" href={withBase('/media/flight.webp')} type="image/webp" fetchpriority="high" />
 
   <section class="hero" aria-labelledby="hero-title">
     <div class="frame" data-theme="dark" data-hero>
@@ -35,8 +35,8 @@ import { DESCRIPTOR, PRINCIPLES, TAGLINE } from '../config/site';
         </h1>
         <p class="lede reveal" style="--d:220ms">{DESCRIPTOR}</p>
         <div class="actions reveal" style="--d:300ms">
-          <a href="/models/">Execution models <Arrow /></a>
-          <a href="/total-kinematics/">Total Kinematics <Arrow /></a>
+          <a href={withBase('/models/')}>Execution models <Arrow /></a>
+          <a href={withBase('/total-kinematics/')}>Total Kinematics <Arrow /></a>
         </div>
       </div>
     </div>
@@ -63,12 +63,12 @@ import { DESCRIPTOR, PRINCIPLES, TAGLINE } from '../config/site';
         <div class="wing reveal">
           <h3 class="h2">Execution models</h3>
           <p class="muted">Clove studies how robots can use video feedback to correct a movement as a task unfolds.</p>
-          <a class="link" href="/models/">How the loop works <Arrow /></a>
+          <a class="link" href={withBase('/models/')}>How the loop works <Arrow /></a>
         </div>
         <div class="wing reveal">
           <TKLockup ground="dark" size={40} />
           <p class="muted">Our hardware team designs humanoids, robotic hands, teleoperation gloves and quadrupeds.</p>
-          <a class="link" href="/total-kinematics/">See the platforms <Arrow /></a>
+          <a class="link" href={withBase('/total-kinematics/')}>See the platforms <Arrow /></a>
         </div>
       </div>
       <figure class="wings-stage reveal">
@@ -107,7 +107,7 @@ import { DESCRIPTOR, PRINCIPLES, TAGLINE } from '../config/site';
     <div class="wrap">
       <h2 id="companies-title" class="statement words"><Words text="Companies" /></h2>
       <Companies />
-      <a class="link more reveal" href="/companies/">About the companies <Arrow /></a>
+      <a class="link more reveal" href={withBase('/companies/')}>About the companies <Arrow /></a>
     </div>
   </section>
 
@@ -118,17 +118,17 @@ import { DESCRIPTOR, PRINCIPLES, TAGLINE } from '../config/site';
         <li class="reveal">
           <h3 class="h3">Research</h3>
           <p class="muted">Task completion, recovery and time between human interventions.</p>
-          <a class="link" href="/models/#measures">Evaluation criteria <Arrow /></a>
+          <a class="link" href={withBase('/models/#measures')}>Evaluation criteria <Arrow /></a>
         </li>
         <li class="reveal" style="--d:60ms">
           <h3 class="h3">Principles</h3>
           <p class="muted">{PRINCIPLES.map((p) => p.name).join(' ')}</p>
-          <a class="link" href="/about/#principles">Read the principles <Arrow /></a>
+          <a class="link" href={withBase('/about/#principles')}>Read the principles <Arrow /></a>
         </li>
         <li class="reveal" style="--d:120ms">
           <h3 class="h3">Careers</h3>
           <p class="muted">Hiring across machine learning, robotics, hardware and operations.</p>
-          <a class="link" href="/careers/">Work at Clove <Arrow /></a>
+          <a class="link" href={withBase('/careers/')}>Work at Clove <Arrow /></a>
         </li>
       </ul>
     </div>

@@ -1,5 +1,5 @@
 ---
-import { CLIPS, type ClipName } from '../config/site';
+import { CLIPS, type ClipName, withBase } from '../config/site';
 
 interface Props {
   name: ClipName;
@@ -16,16 +16,16 @@ const scenes = 'scenes' in clip ? clip.scenes : [];
 
 <figure class:list={['clip', { fill, lead }, className]} data-clip data-scene={lead ? 0 : undefined} data-theme="dark">
   {/* The still is its own layer, so the footage can fade in over it once a frame has drawn. */}
-  <img class="still" src={`/media/${name}.webp`} alt="" width="1280" height="720" loading={lead ? 'eager' : 'lazy'} fetchpriority={lead ? 'high' : undefined} decoding="async" />
-  <video muted loop playsinline preload="none" poster={`/media/${name}.webp`} aria-label={clip.alt} width="1280" height="720">
+  <img class="still" src={withBase(`/media/${name}.webp`)} alt="" width="1280" height="720" loading={lead ? 'eager' : 'lazy'} fetchpriority={lead ? 'high' : undefined} decoding="async" />
+  <video muted loop playsinline preload="none" poster={withBase(`/media/${name}.webp`)} aria-label={clip.alt} width="1280" height="720">
     {lead && (
       <>
-        <source src="/media/flight-portrait.av1.mp4" media="(max-aspect-ratio: 4/5)" type='video/mp4; codecs="av01.0.08M.08"' />
-        <source src="/media/flight-portrait.mp4" media="(max-aspect-ratio: 4/5)" type="video/mp4" />
+        <source src={withBase('/media/flight-portrait.av1.mp4')} media="(max-aspect-ratio: 4/5)" type='video/mp4; codecs="av01.0.08M.08"' />
+        <source src={withBase('/media/flight-portrait.mp4')} media="(max-aspect-ratio: 4/5)" type="video/mp4" />
       </>
     )}
-    <source src={`/media/${name}.av1.mp4`} type={lead ? 'video/mp4; codecs="av01.0.08M.08"' : 'video/mp4; codecs="av01.0.05M.08"'} />
-    <source src={`/media/${name}.mp4`} type="video/mp4" />
+    <source src={withBase(`/media/${name}.av1.mp4`)} type={lead ? 'video/mp4; codecs="av01.0.08M.08"' : 'video/mp4; codecs="av01.0.05M.08"'} />
+    <source src={withBase(`/media/${name}.mp4`)} type="video/mp4" />
   </video>
   <div class="bar">
     <figcaption class="label" data-under-bar>

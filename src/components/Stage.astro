@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../config/site';
+
 /** A box that holds the Total Kinematics hidden-line stage. It must sit on an Ink ground: the stage clears to Ink. */
 interface Props {
   /** The model shown first: a folder under public/models. */
@@ -10,7 +12,7 @@ interface Props {
 const { model, label, class: className = '' } = Astro.props;
 ---
 
-<div class:list={['stage', className]} data-stage data-model={model} data-base="/models">
+<div class:list={['stage', className]} data-stage data-model={model} data-base={withBase('/models')}>
   <canvas role="img" aria-label={label}></canvas>
   <p class="status small muted" data-stage-status role="status" hidden></p>
   {/* ui-smell-ok: design-system label style on the stage's own pause control */}

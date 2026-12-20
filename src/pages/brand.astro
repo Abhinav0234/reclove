@@ -3,9 +3,9 @@ import Layout from '../layouts/Layout.astro';
 import PageHead from '../components/PageHead.astro';
 import Words from '../components/Words.astro';
 import Arrow from '../components/Arrow.astro';
-import { CONTACT_EMAIL, CONTACT_HREF } from '../config/site';
+import { CONTACT_EMAIL, CONTACT_HREF, withBase } from '../config/site';
 
-const base = '/brand/clove';
+const base = withBase('/brand/clove');
 const logos = [
   { kind: 'Lockup', file: 'lockup', use: 'The default logo.' },
   { kind: 'Wordmark', file: 'wordmark', use: 'Use on its own, away from the mark.' },
@@ -42,8 +42,8 @@ const rules = [
   <PageHead title="Brand">
     <p>Clove Robotics logos, colour tokens and typography guidelines.</p>
     <div class="links">
-      <a class="btn btn-solid" href="/brand/clove-brand-kit.zip" download>Download the kit <span class="size">ZIP, 650 KB</span></a>
-      <a class="btn btn-quiet" href="/brand/clove-colors.json" download>Colour tokens (JSON)</a>
+      <a class="btn btn-solid" href={withBase('/brand/clove-brand-kit.zip')} download>Download the kit <span class="size">ZIP, 650 KB</span></a>
+      <a class="btn btn-quiet" href={withBase('/brand/clove-colors.json')} download>Colour tokens (JSON)</a>
     </div>
   </PageHead>
 

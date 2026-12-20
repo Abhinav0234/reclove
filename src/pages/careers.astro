@@ -4,7 +4,7 @@ import PageHead from '../components/PageHead.astro';
 import Words from '../components/Words.astro';
 import Arrow from '../components/Arrow.astro';
 import Clip from '../components/Clip.astro';
-import { CONTACT_EMAIL, CONTACT_HREF } from '../config/site';
+import { CONTACT_EMAIL, CONTACT_HREF, withBase } from '../config/site';
 
 const areas = [
   { name: 'Machine learning', text: 'Train and evaluate execution models using video and robot action data.' },
@@ -66,7 +66,7 @@ const areas = [
         <p class="lede">Include links to your work and tell us what you want to build next.</p>
         <div class="links">
           <a class="btn btn-solid" href={CONTACT_HREF}>{CONTACT_EMAIL} <Arrow out /></a>
-          <a class="btn btn-quiet" href="/about/">About Clove</a>
+          <a class="btn btn-quiet" href={withBase('/about/')}>About Clove</a>
         </div>
       </div>
     </div>

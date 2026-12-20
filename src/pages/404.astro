@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Arrow from '../components/Arrow.astro';
 import RingCrop from '../components/RingCrop.astro';
-import { NAV } from '../config/site';
+import { NAV, withBase } from '../config/site';
 ---
 
 <Layout title="Page not found · Clove Robotics" description="Find Clove Robotics research, hardware, companies and careers." og="home" ogAlt="Clove Robotics." noindex>
@@ -13,7 +13,7 @@ import { NAV } from '../config/site';
       <h1 id="lost-title" class="display">Page not found.</h1>
       <p class="lede muted">Explore Clove Robotics.</p>
       <ul class="ways">
-        <li><a class="btn btn-solid" href="/">Home <Arrow /></a></li>
+        <li><a class="btn btn-solid" href={withBase('/')}>Home <Arrow /></a></li>
         {NAV.map((item) => <li><a class="btn btn-quiet" href={item.href}>{item.label}</a></li>)}
       </ul>
     </div>
